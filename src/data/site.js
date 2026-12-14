@@ -32,10 +32,10 @@ export const legalLinks = [];
 
 // TODO: URLs pendientes del cliente.
 export const socialLinks = [
-  { label: 'Facebook', icon: 'red-facebook', href: '#' },
-  { label: 'TikTok', icon: 'red-tiktok', href: '#' },
-  { label: 'Instagram', icon: 'red-instagram', href: '#' },
-  { label: 'YouTube', icon: 'red-youtube', href: '#' },
+  { label: 'Facebook', icon: 'red-facebook', href: 'https://www.facebook.com/RICOCATPERU/' },
+  { label: 'TikTok', icon: 'red-tiktok', href: 'https://www.tiktok.com/@ricocatperu' },
+  { label: 'Instagram', icon: 'red-instagram', href: 'https://www.instagram.com/ricocatoficial/' },
+  { label: 'YouTube', icon: 'red-youtube', href: 'https://www.youtube.com/@ricocatperu6879' },
 ];
 
 export const benefits = [

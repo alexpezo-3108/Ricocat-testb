@@ -104,7 +104,9 @@ export function initHeroV2() {
   const stage = root.querySelector(lastM ? '[data-stage="m"]' : '[data-stage="d"]');
   const imgs = [...(stage?.querySelectorAll('img') || [])];
   const ready = Promise.all(imgs.map((img) => (img.decode ? img.decode().catch(() => {}) : Promise.resolve())));
-  Promise.race([ready, new Promise((r) => setTimeout(r, C.decodeMax))]).then(() => {
+  Promise.race([ready, new Promise((r) => setTimeout(r, C.decodeMax))])
+    .then(() => window.__heroGate || null) // con preloader: espera a que llegue a 100%
+    .then(() => {
     delete root.dataset.wait;
     requestAnimationFrame(() => intro());
   });

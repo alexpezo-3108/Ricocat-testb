@@ -241,3 +241,33 @@
   .footer .social__link:hover { background: rgb(255 255 255 / .24); }
   .footer .footer__top:hover { color: #9FF1FA; }
 }
+
+/* Pantallas grandes: redes del mismo tamaño que en laptop (no crecen con la base) y menos aire entre bloques */
+@media (min-width: 105em) {
+  .footer .social__link { inline-size: 48px; block-size: 48px; min-inline-size: 48px; }
+  .footer .social__link .icon-btn__glyph { inline-size: 48px; block-size: 48px; } /* el SVG incluye su círculo: el ícono visible queda ~20px */
+  .footer .footer__social { gap: 12px; }
+  .footer__inner { row-gap: 28px; }
+  .footer__block { gap: 12px; }
+}
+@media (min-width: 64em) { .footer__inner { row-gap: clamp(1.25rem, 2vw, 1.75rem); } }
+
+/* Aún menos aire entre bloques del footer (extra en mobile) */
+.footer__inner { row-gap: clamp(1rem, 1.6vw, 1.375rem); }
+.footer__block { gap: .625rem; }
+@media (min-width: 105em) { .footer__inner { row-gap: 22px; } .footer__block { gap: 10px; } }
+@media (max-width: 47.99em) {
+  .footer__inner { row-gap: 1.125rem; padding-block-start: 1rem; }
+  .footer__block { gap: .5rem; }
+  .footer__brand { gap: .375rem; }
+  .footer__bar { margin-block-start: .25rem; padding-block-start: .875rem; gap: .625rem; }
+}
+
+/* "Volver arriba": mismo estilo que los eyebrows "Explora"/"Síguenos" (A2 Beckett, mayúsculas, aireado), un poco mayor */
+.footer .footer__top {
+  font-family: 'A2 Beckett', var(--font-display); font-weight: 400; text-transform: uppercase;
+  font-size: clamp(1rem, 1.2vw, 1.125rem); letter-spacing: .12em; line-height: 1; color: #fff;
+  display: inline-flex; align-items: center; gap: .5rem;
+}
+.footer .footer__top .icon, .footer .footer__top svg { inline-size: .75em; block-size: .75em; }
+@media (max-width: 47.99em) { .footer .footer__top { font-size: 1rem; } }

@@ -114,3 +114,8 @@
 }
 
 @media (max-width: 47.99em) { .mixs__num { inline-size: 1.75rem; block-size: 1.75rem; font-size: .9rem; box-shadow: 0 0 0 3px rgb(255 194 14 / calc(.18 * var(--s))); } }
+
+/* Paso 4: reloj más separado del gato (arriba a la derecha) */
+.mixs__img--gato { translate: -10% 12%; max-inline-size: 78%; }
+.mixs__img--reloj { inline-size: 24%; right: 0; top: -2%; }
+.mixs__img--reloj { inline-size: 17%; right: 3%; top: 2%; }
