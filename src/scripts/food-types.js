@@ -15,6 +15,10 @@ export function initFoodTypes() {
 
 function setup(section) {
   const stage = section.querySelector('.types__stage');
+  const mixPanel = stage.querySelector('[data-mix-steps]');
+  const mixTrack = mixPanel?.querySelector('.mixs__track');
+  // Tiempos del Mix (en "pantallas" de scroll, relativos al inicio del momento mix)
+  const MIX = { outLead: 0.3, outLen: 0.5, inDelay: 0.05, inLen: 0.45, stepsFrom: 0.4, stepsTail: 0.3 };
   const plate = createPlate(section.querySelector('[data-plate]'));
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const items = [...section.querySelectorAll('[data-types-anim]')].map((el) => ({
@@ -181,6 +185,21 @@ function setup(section) {
     const sequence = rect.height - window.innerHeight - cfg.cover * stage.offsetHeight;
     const progress = clamp01(-rect.top / Math.max(1, sequence));
     const t = progress * cfg.total;
+    // Mix en 5 pasos: el plato sale por arriba al terminar Húmedo y entra el panel; los pasos avanzan con el scroll
+    if (mixPanel) {
+      const mi = MOMENTS.indexOf('mix'), m0 = cfg.starts[mi], mL = cfg.lens[mi];
+      const out = smooth(clamp01((t - (m0 - MIX.outLead)) / MIX.outLen));
+      const inU = clamp01((t - (m0 + MIX.inDelay)) / MIX.inLen);
+      const p = clamp01((t - (m0 + MIX.stepsFrom)) / Math.max(0.1, mL - MIX.stepsFrom - MIX.stepsTail)) * 5;
+      stage.style.setProperty('--mix-out', out.toFixed(4));
+      stage.style.setProperty('--mix-in', easeOut(inU).toFixed(4));
+      stage.style.setProperty('--mix-p', p.toFixed(4));
+      const room = stage.offsetHeight - mixTrack.offsetTop - 24;
+      const over = Math.max(0, mixTrack.scrollHeight - room);
+      stage.style.setProperty('--mix-shift', (-over * Math.min(1, p / 4.2)).toFixed(1) + 'px');
+    }
+    // Plato: el tiempo sigue antes de que la sección quede fija (t negativo), para que la caída empiece al llegar
+    const tPlate = Math.max(-1, (-rect.top / Math.max(1, sequence)) * cfg.total);
     // Pintado ligado al scroll (scrub en types-paint.js). d = px recorridos desde que la sección asoma por abajo.
     const vh = window.innerHeight;
     const d = vh - rect.top;
@@ -236,7 +255,7 @@ function setup(section) {
     stage.style.setProperty('--plate-y', y.toFixed(2));
     const moment = MOMENTS[blend < 0.5 ? from : to];
     stage.dataset.moment = moment;
-    plate.update({ progress, t, starts: cfg.starts, lens: cfg.lens, moment, from: MOMENTS[from], to: MOMENTS[to], blend });
+    plate.update({ progress, t, tPlate, starts: cfg.starts, lens: cfg.lens, moment, from: MOMENTS[from], to: MOMENTS[to], blend });
     // Gancho para el elemento 3D: mismo reloj que el resto de la sección (ver docs/scroll-timeline-04.md)
     section.dispatchEvent(new CustomEvent('types:progress', { detail: {
       approach: clamp01(d / vh), t, total: cfg.total, progress, moment,

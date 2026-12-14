@@ -8,7 +8,7 @@ export const FAVICON = '/favicon.svg'; // isotipo blanco sobre azul de marca
 export const APPLE_TOUCH_ICON = '/apple-touch-icon.png'; // 180×180, a sangre (iOS redondea)
 
 export const adoptLink = { label: 'Adopta un gatito', href: '#adopta' };
-export const buyLink = { label: 'Dónde comprar', href: '#tienda' };
+export const buyLink = { label: 'Dónde comprar', href: '#productos' }; // "Elige tu Ricocat" (#tienda) ya no está
 
 // 12 · Adopta un gatito: links del aliado de adopciones (pendientes del cliente, por ahora "#").
 export const adoptPartner = { adoptUrl: '#', partnerUrl: '#' };
@@ -16,14 +16,14 @@ export const adoptPartner = { adoptUrl: '#', partnerUrl: '#' };
 export const navLinks = [
   { label: 'Alimentos', href: '#alimentos' },
   { label: 'Etapas de vida', href: '#etapas' },
-  { label: 'Productos', href: '#tienda' },
+  { label: 'Productos', href: '#productos' },
 ];
 
 // Navegación del footer (scroll suave a cada sección).
 export const footerLinks = [
   { label: 'Alimentos', href: '#tipos' },
   { label: 'Etapas de vida', href: '#etapa-gatitos' },
-  { label: 'Productos', href: '#tienda' },
+  { label: 'Productos', href: '#productos' },
   { label: 'Adopta', href: '#adopta' },
 ];
 
@@ -33,6 +33,7 @@ export const legalLinks = [];
 // TODO: URLs pendientes del cliente.
 export const socialLinks = [
   { label: 'Facebook', icon: 'red-facebook', href: '#' },
+  { label: 'TikTok', icon: 'red-tiktok', href: '#' },
   { label: 'Instagram', icon: 'red-instagram', href: '#' },
   { label: 'YouTube', icon: 'red-youtube', href: '#' },
 ];

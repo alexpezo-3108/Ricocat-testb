@@ -16,7 +16,7 @@ export function initBackToTop() {
     const s = size(), gap = mobile.matches ? 16 : 28;
     Object.assign(btn.style, { width: s + 'px', height: s + 'px', right: gap + 'px', bottom: `calc(${gap}px + env(safe-area-inset-bottom, 0px))` });
   };
-  btn.style.cssText = 'position:fixed;z-index:60;display:grid;place-items:center;padding:0;border:0;border-radius:50%;cursor:pointer;background:#00326E;box-shadow:0 0 0 2px #fff,0 8px 20px rgb(0 30 70 / .28);opacity:0;transform:translateY(16px) scale(.6);pointer-events:none;transition:opacity .25s ease,transform .45s cubic-bezier(.34,1.5,.64,1);-webkit-tap-highlight-color:transparent;';
+  btn.style.cssText = 'position:fixed;z-index:60;display:grid;place-items:center;padding:0;border:0;border-radius:50%;cursor:pointer;background:#00326E;box-shadow:0 8px 20px rgb(0 30 70 / .28);opacity:0;transform:translateY(16px) scale(.6);pointer-events:none;transition:background-color .3s ease,opacity .25s ease,transform .45s cubic-bezier(.34,1.5,.64,1);-webkit-tap-highlight-color:transparent;';
   place();
   mobile.addEventListener('change', place);
   document.body.appendChild(btn);
@@ -38,7 +38,10 @@ export function initBackToTop() {
     btn.tabIndex = on ? 0 : -1;
     if (!on && document.activeElement === btn) btn.blur();
   };
-  const update = () => { ticking = false; set(scrollY > innerHeight * BACK_TOP.showAfter && !footerIn && !document.querySelector('dialog[open]')); };
+  const dark = () => { const y = btn.getBoundingClientRect().top + 20; return [...document.querySelectorAll('#tipos, .band, .prail__stripes')].some((s) => { const r = s.getBoundingClientRect(); return r.top < y && r.bottom > y; }); };
+  let inv = null;
+  const tone = () => { const d = dark(); if (d === inv) return; inv = d; btn.style.background = d ? '#fff' : '#00326E'; arrow.querySelector('path').setAttribute('stroke', d ? '#00326E' : '#fff'); };
+  const update = () => { ticking = false; tone(); set(scrollY > innerHeight * BACK_TOP.showAfter && !footerIn && !document.querySelector('dialog[open]')); };
   const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
   addEventListener('scroll', req, { passive: true });
   addEventListener('resize', req, { passive: true });

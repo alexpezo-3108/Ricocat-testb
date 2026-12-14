@@ -7,6 +7,7 @@ import plateSeco from '../../assets/images/plato-ref-seco.png';
 import plateHumedo from '../../assets/images/plato-ref-humedo.png';
 import plateMix from '../../assets/images/plato-ref-mix.png';
 import '../../styles/sections/food-types.css';
+import '../../styles/sections/mix-steps.css';
 
 // Placeholder del plato (referencias). La secuencia de frames se conectará en src/scripts/plate-sequence.js.
 const plates = { entrada: plateEntrada, seco: plateSeco, humedo: plateHumedo, mix: plateMix };
@@ -46,6 +47,40 @@ const pos = (p) => `--px: ${p.px}; --py: ${p.py}; --mpx: ${p.mpx}; --mpy: ${p.mp
         <Image class="types__plate-img" src={src} alt="" style={`--iw: ${src.width}`} data-plate-frame={key} loading="lazy" />
       ))}
     </div>
+      <div class="mixs" data-mix-steps="" aria-labelledby="mixs-title">
+        <div class="mixs__head">
+          <h3 id="mixs-title" class="mixs__title">¿Cómo combinar<br><span>seco + húmedo?</span></h3>
+          <p class="mixs__sub">La combinación completa, en 5 pasos.</p>
+        </div>
+        <div class="mixs__track"><span class="mixs__rail" aria-hidden="true"><span class="mixs__fill"></span></span>
+        <ol class="mixs__list" role="list">
+          <li class="mixs__step" style="--i: 0">
+            <div class="mixs__media" aria-hidden="true"><img class="mixs__img" src="/mix/p1.png" alt="" loading="lazy" decoding="async"></div>
+            <span class="mixs__num" aria-hidden="true">1</span>
+            <div class="mixs__copy"><p class="mixs__step-title">Empieza con su<br>platito de croquetas</p></div>
+          </li>
+          <li class="mixs__step" style="--i: 1">
+            <div class="mixs__media" aria-hidden="true"><img class="mixs__img" src="/mix/p2.png" alt="" loading="lazy" decoding="async"></div>
+            <span class="mixs__num" aria-hidden="true">2</span>
+            <div class="mixs__copy"><p class="mixs__step-title">100 g de alimento<br>seco al día</p><p class="mixs__step-text">Es la base de su alimentación diaria.</p></div>
+          </li>
+          <li class="mixs__step" style="--i: 2">
+            <div class="mixs__media" aria-hidden="true"><img class="mixs__img" src="/mix/p3.png" alt="" loading="lazy" decoding="async"><img class="mixs__img mixs__img--lata" src="/mix/p3-lata.png" alt="" loading="lazy" decoding="async"></div>
+            <span class="mixs__num" aria-hidden="true">3</span>
+            <div class="mixs__copy"><p class="mixs__step-title">Añade de ¼ a ½<br>lata al día</p><p class="mixs__step-text">Entíbialo antes de servir: no se lo des frío.</p></div>
+          </li>
+          <li class="mixs__step" style="--i: 3">
+            <div class="mixs__media" aria-hidden="true"><img class="mixs__img mixs__img--gato" src="/mix/p4.png" alt="" loading="lazy" decoding="async"><img class="mixs__img mixs__img--reloj" src="/mix/p4-reloj.png" alt="" loading="lazy" decoding="async"></div>
+            <span class="mixs__num" aria-hidden="true">4</span>
+            <div class="mixs__copy"><p class="mixs__step-title">Reparte su comida<br>durante el día</p><p class="mixs__step-text">Mañana, tarde y noche, en porciones pequeñas.</p></div>
+          </li>
+          <li class="mixs__step" style="--i: 4">
+            <div class="mixs__media" aria-hidden="true"><img class="mixs__img" src="/mix/p5.png" alt="" loading="lazy" decoding="async"></div>
+            <span class="mixs__num" aria-hidden="true">5</span>
+            <div class="mixs__copy"><p class="mixs__step-title">¿Te sobró<br>alimento húmedo?</p><p class="mixs__step-text">Guárdalo tapado en la refrigeradora hasta 48 horas.</p></div>
+          </li>
+        </ol></div>
+      </div>
 
     {types.map((type) => (
       <article class={`types__moment types__moment--${type.id}`} aria-labelledby={`types-${type.id}`}>

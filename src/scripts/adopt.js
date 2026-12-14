@@ -1,44 +1,39 @@
-/** 12 · Adopta un gatito: entrada al llegar a la sección y parallax de las formas (fallback JS). */
+/** 12 · Adopta (v2): entrada al llegar + parallax (mano y gatito se acercan; la sala se mueve más lento). */
 export function initAdopt() {
   document.querySelectorAll('[data-adopt]').forEach((section) => {
-    const io = new IntersectionObserver((entries) => {
-      if (!entries.some((e) => e.isIntersecting)) return;
-      io.disconnect();
-      section.classList.add('is-in');
-    }, { threshold: 0.25 });
-    io.observe(section);
-    initParallaxFallback(section);
+    if (section.dataset.adoptReady) return; section.dataset.adoptReady = '1';
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduced && section.getBoundingClientRect().top > innerHeight * 0.7) {
+      section.setAttribute('data-adopt-anim', '');
+      const io = new IntersectionObserver((es) => {
+        if (!es.some((e) => e.isIntersecting)) return;
+        io.disconnect(); requestAnimationFrame(() => section.classList.add('is-in'));
+      }, { threshold: 0.3 });
+      io.observe(section);
+    }
+    if (reduced) return;
+    const room = section.querySelector('.adopt__room:not(.adopt__room--empty)');
+    const empty = section.querySelector('.adopt__room--empty');
+    const hand = section.querySelector('.adopt__hand');
+    const cat = section.querySelector('.adopt__cat');
+    const cs = getComputedStyle(section);
+    const reach = parseFloat(cs.getPropertyValue('--adopt-reach')) || 14;
+    const depth = parseFloat(cs.getPropertyValue('--adopt-depth')) || 18;
+    const update = () => {
+      const r = section.getBoundingClientRect(), vh = innerHeight;
+      if (r.bottom < 0 || r.top > vh) return;
+      const k = Math.min(1, Math.max(-1, ((vh - r.top) / (vh + r.height) - 0.5) * 2)); // -1 entra · 0 centro · 1 sale
+      const roomY = (k * depth * -0.35).toFixed(1);
+      room.style.transform = empty.style.transform = 'translate3d(0,' + roomY + 'px,0)';
+      const near = (k + 1) / 2;
+      hand.style.transform = 'translate3d(' + (-near * reach).toFixed(1) + 'px,' + (near * reach * 0.7 - k * depth * 0.4).toFixed(1) + 'px,0)';
+      cat.style.transform = 'translate3d(' + (near * reach * 0.6).toFixed(1) + 'px,' + (-k * depth).toFixed(1) + 'px,0)';
+    };
+    addEventListener('scroll', update, { passive: true });
+    const hook = () => { if (window.__lenis) { window.__lenis.on('scroll', update); return true; } };
+    if (!hook()) { let n = 0; const iv = setInterval(() => { if (hook() || ++n > 40) clearInterval(iv); }, 250); }
+    update();
   });
 }
 
-// Solo si no hay scroll-driven animations: rAF mientras la sección es visible, solo transform.
-function initParallaxFallback(section) {
-  if (CSS.supports('animation-timeline: view()')) return;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const layers = [...section.querySelectorAll('.adopt__layer')];
-  let visible = false;
-  let frame = 0;
-
-  const update = () => {
-    frame = 0;
-    if (reduced.matches) { layers.forEach((l) => { l.style.transform = ''; }); return; }
-    const r = section.getBoundingClientRect();
-    const vh = innerHeight;
-    const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height))); // 0 entra · 0.5 centro · 1 sale
-    layers.forEach((l) => {
-      const cs = getComputedStyle(l);
-      const amp = parseFloat(cs.getPropertyValue('--adopt-parallax')) || 0;
-      const rot = parseFloat(cs.getPropertyValue('--adopt-parallax-rot')) || 0;
-      const k = (p - 0.5) * 2;
-      l.style.transform = `translate3d(0, ${(k * amp).toFixed(2)}px, 0) rotate(${(k * rot).toFixed(2)}deg)`;
-    });
-  };
-  const onScroll = () => { if (visible && !frame) frame = requestAnimationFrame(update); };
-
-  new IntersectionObserver(([e]) => {
-    visible = e.isIntersecting;
-    if (visible) onScroll();
-  }).observe(section);
-  addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', onScroll);
-}
+/* v1 archivada en _archive/adopt-v1/adopt.js */

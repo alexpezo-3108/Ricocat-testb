@@ -152,3 +152,17 @@
   color: var(--color-navy-600);
   text-transform: uppercase;
 }
+
+/* Cerrar siempre visible arriba a la derecha (con el Hero v2 no hay posición del toggle original) */
+.menu__close { display: grid !important; place-items: center; inset-inline-start: auto !important; inset-inline-end: 1rem; inset-block-start: max(1rem, env(safe-area-inset-top)); z-index: 5; visibility: visible; opacity: 1; }
+
+/* Cerrar (X) visible en mobile: círculo azul con X blanca, arriba a la derecha */
+.menu .menu__close {
+  position: fixed; inset-block-start: max(.875rem, env(safe-area-inset-top)); inset-inline-end: 1rem; inset-inline-start: auto !important;
+  inline-size: 2.75rem; block-size: 2.75rem; border-radius: 50%;
+  background: var(--color-navy-900) !important; color: #fff; z-index: 10;
+}
+.menu .menu__close .menu__burger { inline-size: 45%; aspect-ratio: 1; }
+.menu .menu__close .menu__burger > span:nth-child(1) { inset-block-start: calc(50% - 1px); rotate: 45deg; translate: none; }
+.menu .menu__close .menu__burger > span:nth-child(2) { opacity: 0; }
+.menu .menu__close .menu__burger > span:nth-child(3) { inset-block: calc(50% - 1px) auto; rotate: -45deg; translate: none; }

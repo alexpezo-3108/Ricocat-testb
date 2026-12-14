@@ -1,7 +1,7 @@
 /* 03 "Alimento 100% completo" */
 .food {
-  --food-title-fs: clamp(2.5rem, 1.972rem + 2.254vw, 4rem);
-  --card-border: 4px;
+  --food-title-fs: clamp(2.75rem, 1.8rem + 4.2vw, 5.75rem);
+  --card-border: 2px;
   --card-radius: 6px;
   --kibble-u: 1.25rem;
 
@@ -15,11 +15,12 @@
 .food__title {
   margin: 0;
   padding-inline: var(--page-gutter);
-  font-family: var(--font-display);
+  font-family: 'A2 Beckett', var(--font-display);
   font-size: var(--food-title-fs);
-  font-weight: var(--fw-bold);
+  font-weight: 400;
   line-height: 1;
   text-align: center;
+  color: #0E2A63;
   text-transform: uppercase;
   text-wrap: balance;
 }
@@ -31,15 +32,21 @@
   animation-delay: var(--food-delay-title);
 }
 
+/* Segunda línea: texto navy dentro de un bloque cyan */
 .food__title-line--2 {
-  color: var(--color-cyan-700);
+  justify-self: center;
+  inline-size: fit-content;
+  margin: 0.08em auto 0;
+  padding: 0.13em 0.28em 0.08em;
+  background: #1DC5DF;
+  color: #0E2A63;
   animation-delay: calc(var(--food-delay-title) + var(--motion-stagger));
 }
 
 .food__body {
   display: grid;
   gap: clamp(2.5rem, 1.5rem + 4vw, 4rem);
-  margin-block-start: clamp(3.5rem, 2.5rem + 4vw, 8rem);
+  margin-block-start: clamp(2.75rem, 2rem + 3vw, 6rem);
 }
 
 /* Mesa con las tarjetas: coordenadas en % de un lienzo de 720×560 */
@@ -55,10 +62,10 @@
   inset-inline-start: var(--x);
   inset-block-start: var(--y);
   inline-size: var(--w);
-  aspect-ratio: 76 / 100;
+  aspect-ratio: 76 / 105;
   margin: 0;
   overflow: hidden;
-  border: var(--card-border) solid var(--color-steel);
+  border: var(--card-border) solid #1F3F61;
   border-radius: var(--card-radius);
   background: var(--color-white);
   transform: rotate(var(--card-rot));
@@ -137,7 +144,7 @@ html:not(.js) .food__paw--rest { opacity: var(--food-paw-opacity); transform: no
 .food__text {
   margin: 0;
   font-family: var(--font-body);
-  font-size: clamp(1.0625rem, 0.95rem + 0.26vw, 1.25rem);
+  font-size: clamp(0.9375rem, 0.88rem + 0.2vw, 1.0625rem);
   text-wrap: pretty;
   animation: slide-in var(--motion-dur-pop) var(--motion-ease-spring) both;
   animation-delay: var(--food-delay-content);
@@ -151,8 +158,8 @@ html:not(.js) .food__paw--rest { opacity: var(--food-paw-opacity); transform: no
 
 .food__text {
   font-weight: 400;
-  line-height: 1.55;
-  color: var(--color-navy-700);
+  line-height: 1.65;
+  color: #5A7392;
   animation-delay: calc(var(--food-delay-content) + var(--motion-stagger));
 }
 
@@ -240,7 +247,7 @@ html:not(.js) .food__paw--rest { opacity: var(--food-paw-opacity); transform: no
 /* Desktop */
 @media (min-width: 75em) {
   .food {
-    --card-border: 8px;
+    --card-border: 4px;
     --card-radius: 12px;
     --kibble-u: clamp(2rem, 2.7vw, 2.75rem);
   }

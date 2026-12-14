@@ -414,3 +414,106 @@
     clip-path: inset(-80px 0 -25vh 0);
   }
 }
+
+/* Flechas de sabor (Adultos): más llamativas — fondo sólido, chevron grueso y una entrada que invita a explorar */
+.stage__arrow {
+  inline-size: 3rem; block-size: 3rem; border-radius: 50%;
+  background: #fff; color: var(--stage-600);
+  box-shadow: 0 6px 16px rgb(0 0 0 / .14), inset 0 0 0 2px rgb(255 255 255 / .9);
+  transition: translate .3s cubic-bezier(.34,1.5,.64,1), scale .2s ease, background-color var(--stage-swap-color, .4s) ease, color var(--stage-swap-color, .4s) ease;
+}
+.stage__arrow .icon { block-size: 1.125rem; }
+.stage__arrow .icon svg { overflow: visible; }
+.stage__arrow .icon svg path { stroke-width: 3.2; stroke: currentColor; }
+.stage__arrow .icon svg :is(path, polyline)[fill]:not([fill="none"]) { fill: currentColor; }
+@media (hover: hover) {
+  .stage__arrow:hover { background: var(--stage-600); color: #fff; }
+}
+.stage__arrow:focus-visible { outline: 3px solid var(--stage-600); outline-offset: 3px; }
+/* Entrada al aparecer la etapa: pop + empujón hacia su lado, dos veces, para indicar que hay más sabores */
+.stage.is-visible .stage__arrow { animation: stage-arrow-in .6s cubic-bezier(.34,1.6,.64,1) .9s both, stage-arrow-nudge 1.4s ease-in-out 1.6s 2; }
+.stage.is-visible .stage__arrow--next { animation-delay: 1s, 1.7s; }
+@keyframes stage-arrow-in { from { scale: 0; opacity: 0; } }
+@keyframes stage-arrow-nudge { 0%, 100% { translate: 0 0; } 30% { translate: -7px 0; } 55% { translate: 0 0; } }
+.stage__arrow--next { --nudge-dir: 1; }
+.stage.is-visible .stage__arrow--next { animation-name: stage-arrow-in, stage-arrow-nudge-r; }
+@keyframes stage-arrow-nudge-r { 0%, 100% { translate: 0 0; } 30% { translate: 7px 0; } 55% { translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .stage.is-visible .stage__arrow { animation: none; } }
+
+/* Flechas con el color principal de la etapa/sabor; chevron blanco. Hover: se oscurece un poco */
+.stage__arrow { background: var(--stage-600); color: #fff; box-shadow: 0 6px 16px rgb(0 0 0 / .16), inset 0 0 0 2px rgb(255 255 255 / .35); }
+@media (hover: hover) {
+  .stage__arrow:hover { background: color-mix(in oklab, var(--stage-600) 82%, #000); color: #fff; }
+}
+
+/* Flechas sin borde (solo color + sombra) */
+.stage__arrow { box-shadow: 0 6px 16px rgb(0 0 0 / .16); border: 0; outline: 0; }
+.stage__arrow:focus-visible { outline: 3px solid var(--stage-600); outline-offset: 3px; }
+
+/* "Ver producto" retirado (ya no existe la sección Elige tu Ricocat) */
+.stage__cta { display: none !important; }
+
+/* Más separación entre título/descripción y beneficios */
+.stage__benefits { margin-block-start: clamp(1.5rem, 3vh, 2.5rem); }
+@media (max-width: 47.99em) { .stage__benefits { margin-block-start: 1.75rem; } }
+
+/* Mobile: flechas de sabor a los lados del bodegón (no ocupan fila propia) */
+@media (max-width: 47.99em) {
+  .stage--multi { --picker-reserve: 0px; }
+  .stage--multi .stage__card { position: relative; }
+  .stage--multi .stage__picker {
+    position: absolute; z-index: 5; inset-inline: .5rem; inset-block-start: 34%;
+    justify-content: space-between; pointer-events: none; margin: 0;
+  }
+  .stage--multi .stage__picker .stage__arrow { pointer-events: auto; inline-size: 2.5rem; block-size: 2.5rem; }
+}
+
+@media (max-width: 47.99em) {
+  .stage--multi .stage__picker .stage__arrow { inline-size: 2.125rem; block-size: 2.125rem; }
+  .stage--multi .stage__picker .stage__arrow .icon { block-size: .875rem; }
+  .stage__benefits { margin-block-start: 2.5rem; }
+}
+
+@media (max-width: 74.99em) {
+  /* La última etapa no extiende su relleno blanco sobre Adopta (tapaba la foto) */
+  .stages--cards > .stage:last-of-type { box-shadow: 0 -16px 40px rgb(0 20 50 / calc(0.32 * var(--settle))); clip-path: inset(-80px 0 0 0); }
+}
+
+/* Mobile: flechas compactas en una fila centrada bajo el bodegón (sin ocupar mucho alto) */
+@media (max-width: 47.99em) {
+  .stage--multi .stage__picker {
+    position: static; inset: auto; justify-content: center; gap: .75rem; margin-block: -.25rem 0; pointer-events: auto;
+  }
+  .stage--multi .stage__picker .stage__arrow { inline-size: 2rem; block-size: 2rem; box-shadow: 0 3px 8px rgb(0 0 0 / .14); }
+  .stage--multi .stage__picker .stage__arrow .icon { block-size: .75rem; }
+  #etapas > .stage:last-child, .stages--cards > .stage:last-child { box-shadow: 0 -16px 40px rgb(0 20 50 / calc(0.32 * var(--settle))); clip-path: inset(-80px 0 0 0); }
+}
+
+@media (max-width: 47.99em) {
+  .stage--multi .stage__picker {
+    position: absolute; z-index: 6; inset-inline: .75rem; inset-block-start: var(--arrows-y, 50%); translate: 0 -50%;
+    display: flex; justify-content: space-between; gap: 0; margin: 0; pointer-events: none;
+  }
+  .stage--multi .stage__picker .stage__arrow { pointer-events: auto; inline-size: 1.75rem; block-size: 1.75rem; animation: none; }
+  .stage--multi .stage__picker .stage__arrow .icon { block-size: .6875rem; }
+}
+
+@media (max-width: 47.99em) { .stage--multi .stage__picker { display: flex !important; visibility: visible !important; opacity: 1 !important; } .stage--multi .stage__picker .stage__arrow { display: grid !important; } }
+
+/* Nombre del sabor más grande (ya no hay botón debajo) */
+.stage .stage__flavor-name { font-size: clamp(1.875rem, 1.55rem + 1.35vw, 2.75rem); line-height: .98; }
+@media (min-width: 75em) { .stage .stage__flavor-name { max-inline-size: 10em; } }
+
+/* Mobile · Adultos: chevrons fijos a los lados del nombre del sabor (encima de las capas de sabor) */
+@media (max-width: 47.99em) {
+  .stage.stage--multi .stage__card { position: relative; }
+  .stage.stage--multi .stage__card > .stage__picker {
+    display: flex !important; visibility: visible !important; opacity: 1 !important;
+    position: absolute; z-index: 50; inset-inline: .5rem; inset-block-start: var(--arrows-y, 58%);
+    translate: 0 -50%; justify-content: space-between; margin: 0; pointer-events: none; grid-area: auto;
+  }
+  .stage.stage--multi .stage__card > .stage__picker .stage__arrow {
+    display: grid !important; pointer-events: auto; inline-size: 1.875rem; block-size: 1.875rem; animation: none; translate: none;
+  }
+  .stage.stage--multi .stage__flavor-name { padding-inline: 2.5rem; }
+}

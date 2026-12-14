@@ -11,8 +11,8 @@
 const BLEND = false;
 const SMOOTH = 0.3;
 const KEYS = {
-  entrada: [[0, 1], [0.7, 60]],
-  seco:    [[-0.35, 61], [-0.25, 68], [0.3, 108], [1.82, 120]],
+  entrada: [[-1, 60], [0.05, 60]], // plato ya asentado (sin animación de entrada)
+  seco:    [[-0.55, 61], [-0.47, 68], [0.1, 108], [1.32, 120]], // la caída arranca ~0.4 pantallas antes de fijarse
   humedo:  [[-0.35, 120], [0.1, 151], [0.5, 198], [1.98, 236], [2.3, 266]],
   mix:     [[0, 266], [0.36, 311], [1.49, 325]],
   salida:  [[-0.25, 327], [0.6, 376]],
@@ -145,7 +145,7 @@ export function createPlate(el) {
       el.style.setProperty('--plate-progress', state.progress.toFixed(4));
       el.dispatchEvent(new CustomEvent('plate:progress', { detail: state }));
       if (!state.starts) return;
-      const n = Math.min(count, Math.max(1, frameAt(state.t, state.starts)));
+      const n = Math.min(count, Math.max(1, frameAt(state.tPlate ?? state.t, state.starts)));
       if (n !== target || !drawn) draw(n);
     },
   };

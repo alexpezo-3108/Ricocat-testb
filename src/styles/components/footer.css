@@ -8,7 +8,7 @@
   --footer-split: calc(var(--footer-art-top) + var(--footer-art-w) * 678 / 1340 * 0.5);
   padding-inline: var(--page-gutter);
   padding-block: var(--footer-art-top) 1.5rem;
-  background: linear-gradient(var(--color-white) 0 var(--footer-split), var(--color-navy-900) var(--footer-split));
+  background: linear-gradient(var(--color-mist, #E5EBF3) 0 var(--footer-split), var(--color-navy-900) var(--footer-split));
   color: var(--color-white);
   text-align: center;
 }
@@ -38,7 +38,9 @@
 .footer__tagline,
 .footer__label {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: 'A2 Beckett', var(--font-display);
+  font-weight: 400;
+  letter-spacing: 0.02em;
   font-size: 0.9375rem;
   font-weight: var(--fw-semibold);
   line-height: 1.2;
@@ -169,4 +171,73 @@
 
 @media (hover: hover) and (pointer: fine) {
   .footer__top:hover .footer__top-icon .icon { animation: footer-hop var(--footer-dur-hop) ease-out; }
+}
+
+/* Tipografía de títulos del sitio (A2 Beckett) también en el footer */
+.footer :is(.btn, .footer__top) { font-family: 'A2 Beckett', var(--font-display); font-weight: 400; letter-spacing: 0.02em; }
+
+/* Footer v2: todo azul, sin bodegón; logo + tagline, Explora, Síguenos y barra inferior con línea */
+.footer { background: var(--color-navy-900); padding-block: clamp(3.5rem, 7vw, 6.5rem) 1.5rem; }
+.footer__art { display: none; }
+.footer__inner { padding-block-start: 0; row-gap: clamp(2.5rem, 4.5vw, 4rem); }
+.footer__brand { gap: 0.75rem; }
+.footer__logo { inline-size: clamp(13rem, 19.5vw, 17.5rem); }
+.footer__tagline { font-size: clamp(1rem, 1.35vw, 1.25rem); }
+.footer__label { font-size: 0.875rem; }
+.footer__block { display: grid; justify-items: center; gap: 1rem; }
+.footer__pill { background: rgb(255 255 255 / 0.12); border: 0; }
+.footer__pill:hover { background: rgb(255 255 255 / 0.2); }
+.footer__social .social__link { background: rgb(255 255 255 / 0.12); color: #fff; }
+.footer__social .social__link .icon-btn__glyph rect { fill: transparent; }
+.footer__social .social__link .icon-btn__glyph path { fill: #fff; }
+.footer__bar {
+  inline-size: 100%; margin-block-start: clamp(1rem, 3vw, 2.5rem);
+  padding-block-start: 1.25rem; border-block-start: 1px solid rgb(255 255 255 / 0.22);
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem; text-align: start;
+}
+.footer__legal:empty { display: none; }
+.footer__inner { max-inline-size: none; inline-size: 100%; }
+
+/* Footer v3: vuelve el bodegón montado entre blanco (Adopta) y azul; espaciado compacto; A2 Beckett Light */
+.footer {
+  background: linear-gradient(#FFFFFF 0 var(--footer-split), var(--color-navy-900) var(--footer-split));
+  padding-block: var(--footer-art-top) 1.25rem;
+}
+.footer__art { display: block; }
+.footer__inner { padding-block-start: clamp(1.5rem, 3vw, 2.5rem); row-gap: clamp(1.5rem, 2.6vw, 2.25rem); }
+.footer__brand { gap: .5rem; }
+.footer__block { gap: .75rem; }
+.footer__bar { margin-block-start: clamp(.25rem, 1vw, .75rem); padding-block-start: 1rem; }
+.footer :is(.footer__label, .footer__tagline, .footer__pill, .footer__top, .btn) { font-family: 'A2 Beckett', var(--font-display); font-weight: 300; }
+
+/* Navegación del footer = navegación del Hero: A2 Beckett Light, mayúsculas, 0.04em */
+.footer .footer__pill, .btn--nav, .site-header__adopt { font-family: 'A2 Beckett', var(--font-display); font-weight: 300; letter-spacing: 0.04em; text-transform: uppercase; }
+/* Menos aire entre Adopta y el footer */
+.footer { --footer-art-top: clamp(1rem, 3.5vw, 3rem); }
+
+/* "Explora" / "Síguenos": más grandes, aireados y en peso Regular para que se lean */
+.footer .footer__label { font-weight: 400; font-size: clamp(1rem, 1.2vw, 1.125rem); letter-spacing: 0.12em; text-transform: uppercase; color: #9FF1FA; }
+/* Aún menos aire entre Adopta y el footer */
+.footer { --footer-art-top: clamp(0.5rem, 2vw, 1.75rem); }
+
+/* Píldoras del footer con el mismo tamaño de texto que la navegación del Hero (23px desktop); eyebrows en blanco */
+.footer .footer__pill { font-size: 23px; line-height: 1; padding: 14px 26px; min-block-size: 0; block-size: auto; }
+@media (max-width: 47.99em) { .footer .footer__pill { font-size: 18px; padding: 12px 20px; } }
+.footer .footer__label { color: #fff; }
+
+@media (max-width: 47.99em) {
+  .footer__inner { row-gap: 1.75rem; }
+  .footer__block { gap: .625rem; }
+  .footer__bar { flex-direction: column-reverse; align-items: center; justify-content: center; gap: .875rem; text-align: center; margin-block-start: .5rem; }
+  .footer__copy { margin: 0; font-size: .875rem; }
+  .footer__top { white-space: nowrap; flex-direction: row; gap: .5rem; }
+}
+
+/* Hover del footer: sin movimiento, solo se iluminan */
+.footer :is(.footer__pill, .social__link, .footer__top) { transition: background-color .25s ease, color .25s ease, box-shadow .25s ease; }
+@media (hover: hover) {
+  .footer :is(.footer__pill, .social__link, .footer__top):hover { transform: none; translate: none; scale: none; rotate: none; }
+  .footer .footer__pill:hover { background: rgb(255 255 255 / .22); box-shadow: 0 0 18px rgb(159 241 250 / .25); }
+  .footer .social__link:hover { background: rgb(255 255 255 / .24); }
+  .footer .footer__top:hover { color: #9FF1FA; }
 }

@@ -29,7 +29,7 @@
   --color-focus: var(--color-navy-900);
 
   /* Tipografía */
-  --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-display: "A2 Beckett", "Barlow Condensed", "Arial Narrow", sans-serif; /* títulos, etiquetas y botones: una sola familia */
   --font-body: "Barlow", system-ui, sans-serif;
   --fw-semibold: 600;
   --fw-bold: 700;
@@ -137,11 +137,12 @@
   --food-paw-opacity: 0.17;
 
   /* Motion: "Tipos de alimento" (scroll). Largos en pantallas (1 = 100svh de scroll). */
-  --types-len-entrada: 1.6;  /* momento Entrada (plato asentado + azul + patrón) antes de Seco */
-  --types-len-seco: 2.2;
+  --types-len-entrada: 0.12;  /* momento Entrada (plato asentado + azul + patrón) antes de Seco */
+  --types-len-entrada-m: 0.04; /* mobile: la caída del alimento empieza antes */
+  --types-len-seco: 1.6;
   --types-len-humedo: 2.4;
-  --types-len-mix: 1.8;
-  --types-len-salida: 1.1;    /* momento Salida: incluye el despintado antes de que suba Gatitos */
+  --types-len-mix: 3.6;  /* Mix en 5 pasos (panel nuevo) */
+  --types-len-salida: 0.5;    /* momento Salida: incluye el despintado antes de que suba Gatitos */
   --types-hold: 0.65;         /* fracción de cada tipo con la tarjeta asentada (ahí brotan, se leen y se van los beneficios) */
   --types-drift: 0.04;        /* cuánto sigue subiendo la tarjeta durante la pausa (0 = quieta) */
   --types-pop-dur: 0.2;       /* lo que tarda en brotar cada beneficio/chip/destello */
@@ -276,16 +277,16 @@
   --stage-under-dim: 0.15;     /* y su oscurecimiento (overlay negro) */
 
   /* Entrada de 04: el azul se pinta desde el plato (fracciones de la entrada de la sección: 0 = asoma, 1 = arriba) */
-  --types-paint-from: #E5EBF3; /* fondo claro previo (el de la sección anterior) */
+  --types-paint-from: var(--color-navy-900); /* = azul final de "Productos" (la sección anterior termina pintada de azul) */
   /* Pintado ligado al scroll (inicio = la sección asoma por abajo) */
-  --types-paint-after: 0.35;   /* el pintado termina esta fracción de pantalla después de que el escenario queda sticky */
+  --types-paint-after: -0.35;   /* el pintado termina esta fracción de pantalla después de que el escenario queda sticky */
   --types-blob-origin-drop: 0.06; /* origen de los blobs, bajo el plato (fracción del alto) */
-  --types-line-color: #264E78; /* línea punteada que baja hasta el plato */
+  --types-line-color: rgb(255 255 255 / 0.55); /* línea punteada que baja hasta el plato */
   --types-line-width: 1.5px;
   --types-line-dash: 6px;
   --types-line-gap: 6px;
   --types-line-tip: 5px;       /* punto de la punta */
-  --types-line-reach: 0.55;     /* la línea llega al plato (y empieza el pintado) cuando el plato está a esta altura del viewport */
+  --types-line-reach: 1.3;     /* la línea llega al plato (y empieza el pintado) cuando el plato está a esta altura del viewport */
   --types-line-retract: 0.35;  /* fracción del pintado en que la línea termina de retraerse */
   --types-ripple-dur: 600ms;   /* onda + rebote del plato al contacto */
   --types-plate-drop: 6px;
@@ -333,8 +334,8 @@
   --types-exit-end: 1;
   --types-exit-plate: 1.1;     /* el plato crece así mientras se despinta */
   --types-exit-to: #FFFFFF;    /* fondo que queda tras despintar */
-  --types-plate-zoom: 1.7;     /* escala inicial del plato al llegar (desktop) */
-  --types-plate-zoom-mobile: 1.5; /* en mobile, para que no se corte por los bordes */
+  --types-plate-zoom: 1;     /* escala inicial del plato al llegar (desktop) */
+  --types-plate-zoom-mobile: 1; /* en mobile, para que no se corte por los bordes */
   --types-plate-zoom-from: 0.25;  /* tramo de la reducción, en pantallas de scroll desde que asoma la sección: empieza... */
   --types-plate-zoom-to: 1;       /* ...y termina al comenzar Entrada (sección arriba) */
   --types-pattern-speed: 0.35; /* avance del patrón respecto al scroll (sensación de bajar) */
@@ -357,4 +358,6 @@
 }
 
 /* Mobile: la Salida pide menos scroll (el despintado sigue terminando antes de que suba Gatitos) */
-@media (max-width: 74.99em) { :root { --types-len-salida: 0.95; } }
+@media (max-width: 74.99em) { :root { --types-len-salida: 0.45; --types-len-mix: 4.2; } }
+
+@media (max-width: 47.99em) { :root { --types-len-entrada: var(--types-len-entrada-m); } }

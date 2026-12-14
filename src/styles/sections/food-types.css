@@ -85,6 +85,7 @@
   stroke-dasharray: var(--types-line-dash) var(--types-line-gap);
   stroke-linecap: round;
 }
+.types--live .types__line { visibility: hidden !important; } /* línea guía retirada (se conserva para medir el disparo) */
 .types__line-tip {
   position: absolute;
   inset-block-start: var(--line-l, 0px);
@@ -469,4 +470,36 @@ main { timeline-scope: --etapas-cover; }
 @media (max-width: 74.99em) {
   /* Solo con el azul ya completo: antes del pintado no debe asomar ninguna barra azul abajo */
   .types--live:has(.types__paint.is-full) .types__stage { box-shadow: 0 25vh 0 0 var(--color-navy-900); }
+}
+
+/* Mobile: el plato llega antes después de Productos (ambos fondos son azules) */
+
+
+/* Subtítulo de las tarjetas Seco/Húmedo más legible en mobile */
+@media (max-width: 47.99em) { .types__card-sub { font-size: 1rem; letter-spacing: .03em; line-height: 1.15; } }
+
+
+
+/* Mobile: el plato llega antes tras Productos. La sección se monta sobre el final de Productos
+   y su borde superior se funde (máscara), así no aparece ningún corte recto entre los dos azules */
+@media (max-width: 47.99em) {
+  .types--live {
+    margin-block-start: -16svh; position: relative; z-index: 3;
+
+  }
+}
+
+/* La sección del plato (que se monta sobre el final de Productos) no bloquea los clics de la última card:
+   solo sus elementos interactivos reciben el puntero */
+.types--live { pointer-events: none; }
+.types--live :is(a, button, [role="button"], input, select, label, [tabindex]) { pointer-events: auto; }
+
+/* Mobile: unión limpia con Productos. Bajo el borde de Productos, el plato arranca con el mismo azul sólido
+   y su resplandor/semitono aparece gradualmente (sin línea) */
+@media (max-width: 47.99em) {
+  .types--live::after {
+    content: ""; position: absolute; inset-inline: 0; inset-block-start: 0; block-size: 30svh;
+    z-index: 1; pointer-events: none;
+    background: linear-gradient(to bottom, #00326E 0 17svh, rgb(0 50 110 / 0) 30svh);
+  }
 }

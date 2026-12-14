@@ -69,3 +69,31 @@
   .band__track { animation: none !important; transform: none !important; }
   .band__fish svg { animation: none !important; }
 }
+
+/* Marquee B "Tipos de alimento" (debajo de la sección 03): misma mecánica de scroll, más bajo y con íconos */
+.band--types {
+  --band-h: clamp(3.5rem, 2.93rem + 2.44vw, 5.25rem);
+  --band-fs: clamp(1.125rem, 0.96rem + 0.7vw, 1.625rem);
+  --band-gap: clamp(1.25rem, 0.9rem + 1.5vw, 2.25rem);
+  background: #13295E;
+}
+.band__item { display: flex; flex: none; align-items: center; gap: clamp(0.625rem, 0.45rem + 0.75vw, 1.125rem); }
+.band__ico { flex: none; display: block; block-size: calc(var(--band-fs) * 1.25); color: var(--color-white); }
+.band__ico svg { block-size: 100%; inline-size: auto; }
+.band__ico svg [fill]:not([fill="none"]) { fill: currentColor; }
+.band__ico--icono-alimento-seco { block-size: calc(var(--band-fs) * 0.78); }
+.band__sun { flex: none; inline-size: calc(var(--band-fs) * 0.6); color: #F7C51E; }
+.band__sun svg { display: block; inline-size: 100%; block-size: auto; animation: band-sun 9s linear infinite; }
+@keyframes band-sun { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) { .band__sun svg { animation: none; } }
+
+/* Tipos: marquee automático (no depende del scroll). Track = 2 mitades idénticas (8×4 ítems) → loop sin salto. */
+.band--types { --band-auto-dur: 40s; }
+.band--types .band__track {
+  margin-inline-start: 0;
+  animation: band-auto var(--band-auto-dur) linear infinite !important;
+  animation-timeline: auto !important;
+  animation-range: normal !important;
+}
+@keyframes band-auto { to { transform: translateX(calc(-50% - var(--band-gap) / 2)); } }
+@media (prefers-reduced-motion: reduce) { .band--types .band__track { animation: none !important; } }
