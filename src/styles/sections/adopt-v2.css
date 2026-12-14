@@ -163,3 +163,9 @@
   .adopt__text { margin-block-end: 0; }
   .adopt__content .adopt__cta, .adopt__content .adopt__actions { margin-block-start: .375rem; }
 }
+
+/* Mano fija: su esquina superior derecha coincide con la esquina superior derecha de la foto de fondo (sin parallax) */
+.adopt .adopt__hand, .adopt.is-in .adopt__hand {
+  inset-block-start: 0 !important; inset-inline-end: 0 !important; inset-inline-start: auto !important; inset-block-end: auto !important;
+  translate: none !important; transform: none !important; object-position: right top;
+}

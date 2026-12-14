@@ -141,8 +141,8 @@
   --types-len-entrada-m: 0.04; /* mobile: la caída del alimento empieza antes */
   --types-len-seco: 1.6;
   --types-len-humedo: 2.4;
-  --types-len-mix: 3.6;  /* Mix en 5 pasos (panel nuevo) */
-  --types-len-salida: 0.5;    /* momento Salida: incluye el despintado antes de que suba Gatitos */
+  --types-len-mix: 2.4;  /* Mix en 5 pasos (panel nuevo) */
+  --types-len-salida: 0.2;    /* momento Salida: incluye el despintado antes de que suba Gatitos */
   --types-hold: 0.65;         /* fracción de cada tipo con la tarjeta asentada (ahí brotan, se leen y se van los beneficios) */
   --types-drift: 0.04;        /* cuánto sigue subiendo la tarjeta durante la pausa (0 = quieta) */
   --types-pop-dur: 0.2;       /* lo que tarda en brotar cada beneficio/chip/destello */
@@ -358,6 +358,10 @@
 }
 
 /* Mobile: la Salida pide menos scroll (el despintado sigue terminando antes de que suba Gatitos) */
-@media (max-width: 74.99em) { :root { --types-len-salida: 0.45; --types-len-mix: 4.2; } }
+@media (max-width: 74.99em) { :root { --types-len-salida: 0.2; --types-len-mix: 3; } }
 
 @media (max-width: 47.99em) { :root { --types-len-entrada: var(--types-len-entrada-m); } }
+
+/* Pantallas grandes: texto corrido, etapas de vida e íconos (en rem) crecen un poco */
+@media (min-width: 105em) { html { font-size: 112.5%; } }    /* ≥1680 → 18px */
+@media (min-width: 120em) { html { font-size: 125%; } }      /* ≥1920 → 20px */

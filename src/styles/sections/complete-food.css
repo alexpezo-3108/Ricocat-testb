@@ -393,3 +393,11 @@ html:not(.js) .food__paw--rest { opacity: var(--food-paw-opacity); transform: no
 /* Portada de la publicación: debajo del iframe (lo tapa al cargar) y visible si el embed no carga */
 .food__ig-cover { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; max-inline-size: none; object-fit: cover; }
 .food__ig-frame { z-index: 1; background: transparent; } /* mientras carga se ve la portada */
+
+/* Pantallas grandes: título y textos de "Alimento 100%" un poco más contenidos (compensa el aumento de la base) */
+@media (min-width: 105em) {
+  .food { --food-title-fs: clamp(4rem, 3.6vw, 4.5rem); }
+  .food__title { font-size: var(--food-title-fs); }
+  .food__lead { font-size: 1.125rem; }
+  .food__text { font-size: 1rem; }
+}

@@ -18,7 +18,7 @@ function setup(section) {
   const mixPanel = stage.querySelector('[data-mix-steps]');
   const mixTrack = mixPanel?.querySelector('.mixs__track');
   // Tiempos del Mix (en "pantallas" de scroll, relativos al inicio del momento mix)
-  const MIX = { outLead: 0.3, outLen: 0.5, inDelay: 0.05, inLen: 0.45, stepsFrom: 0.4, stepsTail: 0.3 };
+  const MIX = { outLead: 0.3, outLen: 0.5, inDelay: 0.05, inLen: 0.45, stepsFrom: 0.35, stepsTail: 0.05 };
   const plate = createPlate(section.querySelector('[data-plate]'));
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const items = [...section.querySelectorAll('[data-types-anim]')].map((el) => ({
