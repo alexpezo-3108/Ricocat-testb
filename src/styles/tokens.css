@@ -34,6 +34,16 @@
   --fw-semibold: 600;
   --fw-bold: 700;
   --fs-button: 1rem;
+  /* Escala de texto (ver styles/typography.css): párrafo grande 17→15 · párrafo 15→14 · pequeño 14 · etiqueta 15→14 */
+  --fs-body-lg: clamp(0.9375rem, 0.88rem + 0.2vw, 1.0625rem);
+  --fs-body: clamp(0.875rem, 0.84rem + 0.15vw, 0.9375rem);
+  --fs-body-sm: 0.875rem;
+  --fs-label: clamp(0.875rem, 0.84rem + 0.15vw, 0.9375rem);
+  --lh-body-lg: 1.6;
+  --lh-body: 1.5;
+  --ls-label: 0.04em;   /* botones, navegación, etiquetas */
+  --ls-eyebrow: 0.12em; /* antetítulos ("Uno es ninguno", "Explora") */
+  --ls-title: 0;        /* títulos y subtítulos */
   --fs-menu-link: 1.5rem;
 
   /* Espaciado y forma */

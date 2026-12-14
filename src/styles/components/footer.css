@@ -220,9 +220,9 @@
 /* Aún menos aire entre Adopta y el footer */
 .footer { --footer-art-top: clamp(0.5rem, 2vw, 1.75rem); }
 
-/* Píldoras del footer: 18px desktop / 17px mobile (más chicas que la navegación del Hero); eyebrows en blanco */
+/* Píldoras del footer: 18px desktop / 19px mobile (más chicas que la navegación del Hero); eyebrows en blanco */
 .footer .footer__pill { font-size: 18px; line-height: 1; padding: 12px 22px; min-block-size: 0; block-size: auto; }
-@media (max-width: 47.99em) { .footer .footer__pill { font-size: 17px; padding: 12px 20px; } }
+@media (max-width: 47.99em) { .footer .footer__pill { font-size: 19px; padding: 13px 22px; } }
 .footer .footer__label { color: #fff; }
 
 @media (max-width: 47.99em) {

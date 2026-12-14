@@ -1,0 +1,32 @@
+/* Estilos de texto por rol. Se carga al final; :not(#_) gana a las reglas de cada sección sin !important.
+   A2 Beckett solo tiene dos archivos (Light 300 y Regular 400): no se usan otros pesos.
+   Quedan fuera a propósito: palabras gigantes (Productos, Gatitos…) y la banda de tipos, con su propio tracking. */
+
+/* Párrafo grande: textos de sección */
+:is(.food__text, .food__lead, .adopt__text, .mixs__sub):not(#_) { font-size: var(--fs-body-lg); line-height: var(--lh-body-lg); }
+.food__lead:not(#_) { line-height: var(--lh-body); }
+.stage__desc:not(#_) { font-size: min(var(--fs-body-lg), calc(2.4 * var(--svh))); line-height: var(--lh-body); }
+
+/* Párrafo: textos de tarjetas */
+.prail__desc:not(#_) { font-size: var(--fs-body); line-height: var(--lh-body); }
+
+/* Pequeño: pasos ilustrados */
+.mixs__step-text:not(#_) { font-size: var(--fs-body-sm); line-height: var(--lh-body); }
+
+/* Etiquetas en mayúsculas */
+.prail__tag:not(#_) { font-size: var(--fs-label); font-weight: 400; letter-spacing: var(--ls-label); }
+.food__ig-tag:not(#_) { font-weight: 400; }
+
+/* Antetítulos */
+:is(.adopt__eyebrow, .footer__label):not(#_) { font-weight: 400; letter-spacing: var(--ls-eyebrow); }
+
+/* Botones: Regular, mismo tracking; el tamaño marca la jerarquía (principal 23 · secundario 18) */
+.btn:not(#_):not(.footer__pill):not(.btn--nav) { font-weight: 400; letter-spacing: var(--ls-label); }
+
+/* Títulos y subtítulos: sin tracking; "¿Cómo combinar…?" al tamaño de los títulos de tarjeta de tipos */
+:is(.mixs__title, .prail__name, .stage__flavor-name, .types__card-title, .types__card-sub):not(#_):not(#_) { letter-spacing: var(--ls-title); }
+:is(.types__card-title, .types__card-sub):not(#_) { font-weight: 400; }
+.mixs__title:not(#_) { font-size: clamp(2.4rem, 3.9vw, 3.5rem); }
+
+/* Resto de textos en A2 Beckett marcados como 700: mismo archivo Regular, se dejan en 400 */
+:is(.band__text, .skip-link):not(#_) { font-weight: 400; }
