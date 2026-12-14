@@ -13,7 +13,8 @@ npm run build    # salida estática en dist/
 - Contenido (links, beneficios, intervalo del carrusel): `src/data/site.js`
 - Secciones: `src/components/sections/` · UI reutilizable: `src/components/ui/`
 - Imágenes: `src/assets/images/` (Astro genera AVIF/WebP responsive) · SVG: `src/assets/svg/`
-- `Ricocat Hero Preview.dc.html` es solo una vista previa de diseño (usa los mismos CSS/JS); no forma parte del build.
+- `docs/scroll-timeline-04.md`: línea de tiempo del scroll de la sección del plato (04) y de la tapa de Gatitos.
+- `PUBLIC_PLATE_SPRITES=1` es solo para vistas previas fuera de Vercel (empaqueta los frames del plato en hojas). En Vercel no se usa: no hace falta configurar nada.
 
 ## Publicar la muestra (Vercel)
 

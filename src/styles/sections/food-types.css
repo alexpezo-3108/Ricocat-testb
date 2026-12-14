@@ -128,7 +128,7 @@
 
 /* Transición a etapas: el último tramo (--types-cover) mantiene el escenario fijo mientras
    #etapas, solapada con margen negativo y en una capa superior, sube y lo cubre. */
-.types--live + #etapas {
+.types--live ~ #etapas {
   position: relative;
   z-index: 5;
   margin-block-start: calc(var(--types-cover) * -100 * var(--svh));
@@ -140,11 +140,11 @@
 /* Profundidad opcional: el escenario se oscurece mientras lo tapan (scroll-driven, sin JS).
    Sin escalado: encoger el escenario dejaba ver franjas sin oscurecer en los bordes. */
 main { timeline-scope: --etapas-cover; }
-.types--live + #etapas { view-timeline: --etapas-cover block; }
+.types--live ~ #etapas { view-timeline: --etapas-cover block; }
 
 @supports (animation-timeline: view()) {
   /* Esquinas redondeadas mientras sube; se vuelven rectas al terminar de cubrir (sin el patrón de tarjetas) */
-  .types--live + #etapas:not(.stages--cards) {
+  .types--live ~ #etapas:not(.stages--cards) {
     animation: etapas-corners linear both;
     animation-timeline: --etapas-cover;
     animation-range: entry 0% entry 100%;

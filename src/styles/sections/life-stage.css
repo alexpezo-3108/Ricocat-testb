@@ -371,7 +371,7 @@
    concéntricas) y sombra superior; al asentarse el radio pasa a 0 ligado al scroll. La tarjeta de color conserva sus 16px.
    La tarjeta de abajo se encoge dentro de su margen blanco y se oscurece solo por dentro. */
 #etapas.stages--cards,
-.types--live + #etapas.stages--cards { background: transparent; overflow-x: clip; overflow-y: visible; box-shadow: none; }
+.types--live ~ #etapas.stages--cards { background: transparent; overflow-x: clip; overflow-y: visible; box-shadow: none; }
 
 .stages--cards > .stage {
   --settle: clamp(0, calc((1 - var(--rise, 1)) * 5), 1); /* 1 mientras sube · 0 asentada (último 20%) */

@@ -19,6 +19,9 @@ const KEYS = {
 };
 const MOMENTS = ['entrada', 'seco', 'humedo', 'mix', 'salida'];
 const PARALLEL = 6;
+// PUBLIC_PLATE_SPRITES=1 solo para la vista previa en artifact (ver scripts de preview)
+const SPRITES = import.meta.env.PUBLIC_PLATE_SPRITES === '1';
+const SHEET_N = 8, SHEET_COLS = 4;
 const pad = (n) => String(n).padStart(4, '0');
 // Tramo seco re-renderizado: frames 25–84 = seco/seco_0001…0060; desde 85 sigue bowl_0073… (desfase +12)
 // Tramos re-renderizados: 25–84 = seco/seco_0001…0060 · 85–200 = humedo/humedo_0001…0116 (reemplaza bowl_0073…0118) · 201+ = bowl_0119…
@@ -104,14 +107,29 @@ export function createPlate(el) {
     if (!raf) raf = requestAnimationFrame(tick);
   };
 
+  // Vista previa (artifact): frames empaquetados en hojas de SHEET_N (límite de archivos del host)
+  const sheets = {};
+  const loadSheet = (s) => sheets[s] || (sheets[s] = (async () => {
+    const img = new Image(); img.decoding = 'async';
+    img.src = `${base}sheets/sheet_${pad(s + 1)}.webp`;
+    await img.decode(); return img;
+  })());
+
   // Decodifica fuera del scroll (createImageBitmap / img.decode) para que dibujar sea instantáneo
   const load = async (i) => {
     try {
+      if (SPRITES) {
+        const s = Math.floor((i - 1) / SHEET_N), k = (i - 1) % SHEET_N;
+        const sheet = await loadSheet(s);
+        const w = canvas.width, h = canvas.height;
+        frames[i] = await createImageBitmap(sheet, (k % SHEET_COLS) * w, Math.floor(k / SHEET_COLS) * h, w, h);
+      } else {
       const img = new Image();
       img.decoding = 'async';
       img.src = `${base}${framePath(i)}`;
       await img.decode();
       frames[i] = 'createImageBitmap' in window ? await createImageBitmap(img) : img;
+      }
       if (!drawn || Math.abs(i - current) < Math.abs(drawn - current)) { lastKey = ''; drawn = drawn || 0; paint(shown || target || 1); }
     } catch (e) { /* frame faltante: se usa el más cercano */ }
   };

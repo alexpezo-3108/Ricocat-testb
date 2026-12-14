@@ -220,9 +220,9 @@
 /* Aún menos aire entre Adopta y el footer */
 .footer { --footer-art-top: clamp(0.5rem, 2vw, 1.75rem); }
 
-/* Píldoras del footer con el mismo tamaño de texto que la navegación del Hero (23px desktop); eyebrows en blanco */
-.footer .footer__pill { font-size: 23px; line-height: 1; padding: 14px 26px; min-block-size: 0; block-size: auto; }
-@media (max-width: 47.99em) { .footer .footer__pill { font-size: 18px; padding: 12px 20px; } }
+/* Píldoras del footer: 18px desktop / 17px mobile (más chicas que la navegación del Hero); eyebrows en blanco */
+.footer .footer__pill { font-size: 18px; line-height: 1; padding: 12px 22px; min-block-size: 0; block-size: auto; }
+@media (max-width: 47.99em) { .footer .footer__pill { font-size: 17px; padding: 12px 20px; } }
 .footer .footer__label { color: #fff; }
 
 @media (max-width: 47.99em) {
@@ -238,7 +238,7 @@
 @media (hover: hover) {
   .footer :is(.footer__pill, .social__link, .footer__top):hover { transform: none; translate: none; scale: none; rotate: none; }
   .footer .footer__pill:hover { background: rgb(255 255 255 / .22); box-shadow: 0 0 18px rgb(159 241 250 / .25); }
-  .footer .social__link:hover { background: rgb(255 255 255 / .24); }
+  .footer .social__link:hover { background: rgb(255 255 255 / .22); box-shadow: 0 0 18px rgb(159 241 250 / .25); } /* mismo brillo que las píldoras */
   .footer .footer__top:hover { color: #9FF1FA; }
 }
 
