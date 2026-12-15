@@ -4,7 +4,7 @@
 
 /* Párrafo grande: textos de sección */
 :is(.food__text, .food__lead, .adopt__text, .mixs__sub):not(#_) { font-size: var(--fs-body-lg); line-height: var(--lh-body-lg); }
-.food__lead:not(#_) { font-size: clamp(1rem, 0.93rem + 0.2vw, 1.125rem); line-height: 1.55; } /* antetexto 18px (Figma) */
+.food__lead:not(#_) { font-size: clamp(16px, 15px + 0.21vw, 19px); line-height: 1.55; } /* antetexto 18px (Figma) */
 .stage__desc:not(#_) { font-size: min(var(--fs-body-lg), calc(2.4 * var(--svh))); line-height: var(--lh-body); }
 
 /* Párrafo: textos de tarjetas */
@@ -30,3 +30,6 @@
 
 /* Resto de textos en A2 Beckett marcados como 700: mismo archivo Regular, se dejan en 400 */
 :is(.band__text, .skip-link):not(#_) { font-weight: 400; }
+
+/* Barra legal del footer: tope en px (no crece con la escala de pantallas grandes) */
+.footer__bar:not(#_) { font-size: min(1rem, 16px); }

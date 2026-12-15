@@ -34,11 +34,11 @@
   --fw-semibold: 600;
   --fw-bold: 700;
   --fs-button: 1rem;
-  /* Escala de texto (ver styles/typography.css): párrafo grande 17→15 · párrafo 15→14 · pequeño 14 · etiqueta 15→14 */
-  --fs-body-lg: clamp(0.9375rem, 0.88rem + 0.2vw, 1.0625rem);
-  --fs-body: clamp(0.875rem, 0.84rem + 0.15vw, 0.9375rem);
-  --fs-body-sm: 0.875rem;
-  --fs-label: clamp(0.875rem, 0.84rem + 0.15vw, 0.9375rem);
+  /* Escala de texto (ver styles/typography.css), en px con tope para que el html escalado (≥1680) no la infle */
+  --fs-body-lg: clamp(15px, 14px + 0.21vw, 18px);   /* en px: no crece con la escala de pantallas grandes (17px en 1440, tope 18) */
+  --fs-body: clamp(14px, 13.3px + 0.14vw, 16px);
+  --fs-body-sm: clamp(14px, 13.5px + 0.1vw, 15px);
+  --fs-label: clamp(14px, 13.3px + 0.14vw, 16px);
   --lh-body-lg: 1.6;
   --lh-body: 1.5;
   --ls-label: 0.04em;   /* botones, navegación, etiquetas */
