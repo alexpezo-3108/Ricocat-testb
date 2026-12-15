@@ -191,7 +191,8 @@ html.is-locked { overflow: hidden; padding-inline-end: var(--scrollbar-comp, 0px
 .wtb.is-fly .wtb__media img { animation: none; }
 /* Con viaje de la foto: el panel solo aparece con fundido (sin moverse), así el destino de la foto queda quieto */
 .wtb.is-fly.is-opening .wtb__panel { animation: wtb-fade-in var(--wtb-dur-in, 0.4s) ease-out both; }
-@keyframes wtb-fade-in { from { opacity: 0; } }
+/* Sin fundido: el panel se revela con un barrido de abajo hacia arriba, sin moverse (la foto que viaja tiene destino fijo) */
+@keyframes wtb-fade-in { from { clip-path: inset(100% 0 0 0 round 1rem); } to { clip-path: inset(0 0 0 0 round 0); } }
 
 @keyframes wtb-sheet-in { from { transform: translateY(100%); } }
 @keyframes wtb-sheet-out { to { transform: translateY(100%); } }

@@ -1,6 +1,7 @@
 /* 03 "Alimento 100% completo" */
 .food {
-  --food-title-fs: min(clamp(3rem, 2rem + 4.7vw, 6.5rem), calc((100vw - 2.25rem) / 7.3)); /* más grande; en mobile, el máximo que cabe sin partir líneas */
+  /* Mismo tamaño que el título de Adopta (.adopt__title), un poco más chico (×0.94) para que "Adopta" mande; tope: que no se partan las líneas */
+  --food-title-fs: min(calc(clamp(3.25rem, 2.1rem + 3.9vw, 6rem) * 0.94), calc((100vw - 2.25rem) / 7.3));
   --card-border: 2px;
   --card-radius: 6px;
   --kibble-u: 1.25rem;
@@ -46,7 +47,7 @@
 .food__body {
   display: grid;
   gap: clamp(2.5rem, 1.5rem + 4vw, 4rem);
-  margin-block-start: clamp(2rem, 1.25rem + 2vw, 3.5rem); /* aire bajo el título */
+  margin-block-start: clamp(2.5rem, 1.75rem + 2vw, 4.25rem); /* aire bajo el título (ajuste hecho en el artifact) */
 }
 
 /* Mesa con las tarjetas: coordenadas en % de un lienzo de 720×560 */
@@ -396,8 +397,6 @@ html:not(.js) .food__paw--rest { opacity: var(--food-paw-opacity); transform: no
 
 /* Pantallas grandes: título y textos de "Alimento 100%" un poco más contenidos (compensa el aumento de la base) */
 @media (min-width: 105em) {
-  .food { --food-title-fs: clamp(4.5rem, 4vw, 5rem); }
-  .food__title { font-size: var(--food-title-fs); }
   .food__lead { font-size: 1.125rem; }
   .food__text { font-size: 1rem; }
 }
@@ -463,9 +462,14 @@ html:not(.js) .food__paw--rest { opacity: var(--food-paw-opacity); transform: no
   color: #fff;
 }
 .food__benefit-icon .icon { inline-size: calc(var(--ico, 1.375rem) * var(--ico-k, 1)); block-size: calc(var(--ico, 1.375rem) * var(--ico-k, 1)); translate: 0 var(--ico-y, 0); }
-@media (max-width: 29.99em) {
-  .food__benefits-list { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
-  .food__benefit-icon { inline-size: 2.75rem; block-size: 2.75rem; --ico-k: 0.92; }
+/* Mobile: cuadrícula de 2 columnas, ícono arriba y texto centrado; el 5.º beneficio, centrado en la última fila */
+@media (max-width: 47.99em) {
+  .food__benefits-title { text-align: center; }
+  .food__benefits-list { gap: 1.25rem 1rem; }
+  .food__benefit { flex-direction: column; justify-content: flex-start; gap: 0.625rem; text-align: center; font-size: 0.9375rem; line-height: 1.25; text-wrap: balance; }
+  .food__benefit:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; max-inline-size: 50%; }
+  .food__actions { justify-content: center; } /* croquetas centradas, en el mismo eje */
+  .food__benefit-icon { inline-size: 4rem; block-size: 4rem; --ico-k: 1.333; } /* círculos 64px: llenan mejor la cuadrícula */
 }
 
 @media (min-width: 75em) {
@@ -473,7 +477,7 @@ html:not(.js) .food__paw--rest { opacity: var(--food-paw-opacity); transform: no
     grid-template-columns: minmax(0, 1fr) minmax(0, 32.5rem);
     column-gap: clamp(3rem, 6.3vw, 7rem);
     align-items: center; /* collage y columna derecha centrados en el mismo eje */
-    margin-block-start: 3rem;
+    margin-block-start: 4rem;
     padding-inline: 0.625rem max(2.5rem, calc(50vw - 46rem));
   }
   .food__table { justify-self: stretch; inline-size: 100%; max-inline-size: 60rem; }
@@ -489,3 +493,24 @@ html:not(.js) .food__paw--rest { opacity: var(--food-paw-opacity); transform: no
    Toda la tarjeta es el link a la publicación. */
 .food__ig-frame:not(#_) { pointer-events: none; }
 .food__ig-link:not(#_) { pointer-events: auto; cursor: pointer; }
+
+@media (max-width: 47.99em) {
+  .food { --food-title-fs: min(calc(min(3.25rem, 11.5vw) * 0.94), calc((100vw - 2.25rem) / 7.3)); } /* como .adopt__title en mobile */
+}
+
+/* "Contribuye a": entrada de los íconos con escala 0 → 100 %, uno tras otro */
+.js .food__benefit-icon { scale: 0; }
+.food__benefits-list.is-in .food__benefit-icon {
+  animation: benefit-pop var(--motion-dur-pop-in) var(--motion-ease-pop) both;
+  animation-delay: calc(var(--i, 0) * var(--motion-stagger-pop));
+}
+@keyframes benefit-pop { from { scale: 0; } to { scale: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .js .food__benefit-icon { scale: 1; }
+  .food__benefits-list.is-in .food__benefit-icon { animation: none; }
+}
+
+/* Mobile: antetexto y párrafo centrados, como el resto del bloque */
+@media (max-width: 47.99em) {
+  .food__lead, .food__text { text-align: center; }
+}

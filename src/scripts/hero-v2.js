@@ -56,14 +56,14 @@ export function initHeroV2() {
     const q = (k) => [...root.querySelectorAll(`[data-a="${k}"]`)];
     const E = { out: 'cubic-bezier(.22,1,.36,1)', inOut: 'cubic-bezier(.65,0,.35,1)' };
     const run = (k, frames, delay, dur, easing = E.out) => q(k).forEach((el) => anims.push(el.animate(frames, { delay, duration: dur, easing, fill: 'backwards' })));
-    const fade = [{ opacity: 0 }, { opacity: 1 }];
     const grow = [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }];
     // 1) Cámara: zoom out central. --cam registrado: la escala real es --s × --cam, sin saltos al terminar.
     try { CSS.registerProperty({ name: '--cam', syntax: '<number>', inherits: false, initialValue: '1' }); } catch (e) {}
     root.querySelectorAll('[data-stage]').forEach((el) => anims.push(el.animate([{ '--cam': C.cam }, { '--cam': 1 }], { duration: C.camDur, easing: C.camEase, fill: 'backwards' })));
-    run('fondo', fade, 0, 600, 'ease-out');
-    run('floor', fade, 0, 600, 'ease-out');
-    run('halo', fade, 200, 1100, 'ease-out');
+    // Sin fundidos: el fondo se desliza (barrido de abajo hacia arriba), el piso sube y el halo crece
+    run('fondo', [{ clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], 0, 700, E.inOut);
+    run('floor', [{ transform: 'translateY(35%)' }, { transform: 'none' }], 0, 700, E.out);
+    run('halo', [{ transform: 'scale(.4)' }, { transform: 'none' }], 200, 1100, E.out);
     run('st-l', grow, 120, 800, E.inOut);
     run('st-r', grow, 200, 800, E.inOut);
     run('st-1', grow, 300, 850, E.inOut);

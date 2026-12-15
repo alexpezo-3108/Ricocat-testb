@@ -9,14 +9,14 @@ export function initBackToTop() {
   btn.type = 'button';
   btn.dataset.backTop = '';
   btn.setAttribute('aria-label', 'Volver arriba');
-  btn.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="display:block;transition:translate .35s cubic-bezier(.34,1.6,.64,1)"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  btn.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" style="display:block;transition:translate .35s cubic-bezier(.34,1.56,.64,1)"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const mobile = matchMedia('(max-width: 767px)');
   const size = () => (mobile.matches ? 44 : 52);
   const place = () => {
     const s = size(), gap = mobile.matches ? 16 : 28;
     Object.assign(btn.style, { width: s + 'px', height: s + 'px', right: gap + 'px', bottom: `calc(${gap}px + env(safe-area-inset-bottom, 0px))` });
   };
-  btn.style.cssText = 'position:fixed;z-index:60;display:grid;place-items:center;padding:0;border:0;border-radius:50%;cursor:pointer;background:#00326E;box-shadow:0 8px 20px rgb(0 30 70 / .28);opacity:0;transform:translateY(16px) scale(.6);pointer-events:none;transition:background-color .3s ease,opacity .25s ease,transform .45s cubic-bezier(.34,1.5,.64,1);-webkit-tap-highlight-color:transparent;';
+  btn.style.cssText = 'position:fixed;z-index:60;display:grid;place-items:center;padding:0;border:0;border-radius:50%;cursor:pointer;background:#00326E;box-shadow:0 8px 20px rgb(0 30 70 / .28);opacity:0;transform:translateY(16px) scale(.6);pointer-events:none;transition:background-color .3s ease,opacity .25s ease,transform .45s cubic-bezier(.34,1.56,.64,1);-webkit-tap-highlight-color:transparent;';
   place();
   mobile.addEventListener('change', place);
   document.body.appendChild(btn);

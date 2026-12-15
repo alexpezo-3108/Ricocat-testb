@@ -137,6 +137,15 @@ function setup(section) {
     kick();
   });
 
+  /* ---------- "Contribuye a": los íconos entran escalando (0 → 1) cuando la lista aparece ---------- */
+  const benefits = section.querySelector('.food__benefits-list');
+  if (benefits) {
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { benefits.classList.add('is-in'); io.disconnect(); }
+    }, { threshold: 0.35 });
+    io.observe(benefits);
+  }
+
   /* ---------- Visibilidad ---------- */
   new IntersectionObserver(([entry]) => {
     if (entry.intersectionRatio >= 0.2) {

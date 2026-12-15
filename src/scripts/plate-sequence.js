@@ -130,6 +130,7 @@ export function createPlate(el) {
       await img.decode();
       frames[i] = 'createImageBitmap' in window ? await createImageBitmap(img) : img;
       }
+      window.__plateLoaded = (window.__plateLoaded || 0) + 1; // el preloader espera los primeros frames
       if (!drawn || Math.abs(i - current) < Math.abs(drawn - current)) { lastKey = ''; drawn = drawn || 0; paint(shown || target || 1); }
     } catch (e) { /* frame faltante: se usa el más cercano */ }
   };
@@ -142,6 +143,8 @@ export function createPlate(el) {
     await Promise.all(Array.from({ length: PARALLEL }, worker));
   };
   const section = el.closest('[data-types]') || el;
+  window.__plateLoaded = window.__plateLoaded || 0;
+  if (window.__heroGate) start(); // con preloader: los frames empiezan a cargar desde ya (el preloader espera los primeros)
   new IntersectionObserver(([e], io) => {
     if (e.isIntersecting) { start(); io.disconnect(); }
   }, { rootMargin: '200% 0px' }).observe(section);

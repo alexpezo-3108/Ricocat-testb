@@ -42,7 +42,7 @@
   scale: var(--s); box-shadow: 0 0 0 6px rgb(255 194 14 / calc(.18 * var(--s)));
 }
 .mixs__copy { margin-block-start: 1.1rem; opacity: var(--s); translate: 0 calc((1 - var(--s)) * 18px); max-inline-size: 16rem; }
-.mixs__step-title { margin: 0; font-family: var(--font-display); text-transform: uppercase; font-size: clamp(1.125rem, 1.6vw, 1.5rem); line-height: 1.1; color: #fff; text-wrap: balance; }
+.mixs__step-title { margin: 0; font-family: var(--font-display); text-transform: uppercase; letter-spacing: .05em; /* ajuste hecho en el artifact */ font-size: clamp(1.125rem, 1.6vw, 1.5rem); line-height: 1.1; color: #fff; text-wrap: balance; }
 .mixs__step-text { margin: .7rem 0 0; font-family: var(--font-body); font-size: clamp(.875rem, 1vw, 1rem); line-height: 1.5; color: rgb(255 255 255 / .82); text-wrap: pretty; }
 /* Riel: línea guionada entre números + relleno amarillo que avanza con los pasos */
 .mixs__rail { position: absolute; inset-inline: 10%; inset-block-start: calc(var(--rail-top, 0px)); block-size: 2px; pointer-events: none;

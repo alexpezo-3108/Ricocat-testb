@@ -103,7 +103,7 @@
 }
 
 /* Entrada (una vez, al llegar a la sección; JS añade .prail--anim y luego .is-in) */
-.prail { --in-dur: 0.75s; --in-ease: cubic-bezier(.22,1,.36,1); --in-pop: cubic-bezier(.34,1.45,.64,1); }
+.prail { --in-dur: 0.75s; --in-ease: cubic-bezier(.22,1,.36,1); --in-pop: var(--motion-ease-pop); }
 .prail__title::before {
   content: attr(data-text);
   position: absolute; inset: 0; z-index: -1;
@@ -121,11 +121,11 @@
 .prail--anim.is-done .prail__stripes span:nth-child(-n+2) { clip-path: none; transition: none; }
 .prail--anim.is-in .prail__stripes span:nth-child(1) { transition-delay: 0.58s; }
 .prail--anim .prail__product { transform: scale(0); }
-.prail--anim.is-in .prail__product { transform: none; transition: transform 0.85s cubic-bezier(.34,1.35,.64,1) calc(0.55s + var(--i, 0) * 0.1s), scale 0.6s cubic-bezier(.22,1,.36,1); }
+.prail--anim.is-in .prail__product { transform: none; transition: transform 0.85s var(--motion-ease-pop) calc(0.55s + var(--i, 0) * 0.1s), scale 0.6s cubic-bezier(.22,1,.36,1); }
 .prail--anim .prail__food { transform: translate(var(--fx, 0), var(--fy, 0)) scale(0.4); opacity: 0; }
 .prail__food--below { --fx: 28%; --fy: -22%; }
 .prail__food--top { --fx: -28%; --fy: 22%; }
-.prail--anim.is-in .prail__food { transform: none; opacity: 1; transition: transform 0.7s cubic-bezier(.34,1.3,.64,1) calc(1.0s + var(--i, 0) * 0.12s), opacity 0.3s ease calc(1.0s + var(--i, 0) * 0.1s), translate 0.6s cubic-bezier(.22,1,.36,1); }
+.prail--anim.is-in .prail__food { transform: none; opacity: 1; transition: transform 0.7s var(--motion-ease-pop) calc(1.0s + var(--i, 0) * 0.12s), opacity 0.3s ease calc(1.0s + var(--i, 0) * 0.1s), translate 0.6s cubic-bezier(.22,1,.36,1); }
 .prail--anim .prail__tag, .prail--anim .prail__name { opacity: 0; translate: 0 0.6em; }
 .prail--anim.is-in .prail__tag, .prail--anim.is-in .prail__name { opacity: 1; translate: 0 0; transition: opacity 0.4s ease calc(1.1s + var(--i, 0) * 0.12s), translate 0.6s var(--in-ease) calc(1.1s + var(--i, 0) * 0.12s); }
 .prail--anim .prail__halo { opacity: 0; }
@@ -168,7 +168,7 @@
 
 /* Entrada de las bolsas más visible: suben y crecen con un pequeño rebote, sin desaparecer nunca */
 .prail--anim .prail__product { transform: translateY(48px) scale(0.82); }
-.prail--anim.is-in .prail__product { transform: none; transition: transform 0.8s cubic-bezier(.34,1.45,.64,1) calc(0.15s + var(--i, 0) * 0.09s), scale 0.6s cubic-bezier(.22,1,.36,1); }
+.prail--anim.is-in .prail__product { transform: none; transition: transform 0.8s var(--motion-ease-pop) calc(0.15s + var(--i, 0) * 0.09s), scale 0.6s cubic-bezier(.22,1,.36,1); }
 
 /* Cadena: "Productos" pierde su azul fuerte a la vez que entran las bolsas (mismo arranque y ritmo) */
 .prail--anim.is-in .prail__title::before { opacity: 0; transition: opacity 0.9s cubic-bezier(.4,0,.2,1) 0.15s; }
@@ -308,3 +308,17 @@
 
 /* Productos queda por encima de la sección del plato en la unión: el fundido ya no oscurece las cards */
 @media (max-width: 47.99em) { .prail { position: relative; z-index: 4; } }
+
+/* Alimentos junto a cada bolsa: misma entrada que los íconos de "Contribuye a" (escala 0 → 1, rebote y escalonado del sitio) */
+.prail--anim .prail__food:not(#_) { transform: scale(0); opacity: 1; }
+.prail--anim.is-in .prail__food:not(#_) {
+  transform: none;
+  transition: transform var(--motion-dur-pop-in) var(--motion-ease-pop) calc(0.35s + var(--i, 0) * var(--motion-stagger-pop)), translate 0.6s cubic-bezier(.22,1,.36,1);
+}
+@media (prefers-reduced-motion: reduce) { .prail--anim .prail__food:not(#_) { transform: none; } }
+
+/* "Productos": sólido al llegar y baja su opacidad (excepción a "sin fundidos", pedido así) */
+
+/* Resplandor detrás de cada bolsa: mucho más sutil */
+.prail .prail__card:not(.is-active) .prail__halo:not(#_) { opacity: 0.12; }
+.prail .prail__card.is-active .prail__halo:not(#_) { opacity: 0.24; }

@@ -40,8 +40,8 @@ import '../../styles/sections/complete-food.css';
       <div class="food__benefits">
         <p class="food__benefits-title" id="food-benefits-title">Contribuye a:</p>
         <ul class="food__benefits-list" role="list" aria-labelledby="food-benefits-title">
-          {benefits.map((b) => (
-            <li class="food__benefit">
+          {benefits.map((b, i) => (
+            <li class="food__benefit" style={`--i: ${i}`}>
               <span class="food__benefit-icon" aria-hidden="true" style={`--ico: ${b.size}rem; --ico-y: ${b.dy ?? 0}rem`}><Icon name={b.icon} /></span>
               <span>{b.label}</span>
             </li>

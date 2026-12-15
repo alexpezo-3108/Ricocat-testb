@@ -11,7 +11,6 @@ import '../styles/base.css';
 import '../styles/motion.css';
 import '../styles/components/button.css';
 import '../styles/components/social.css';
-import '../styles/components/preloader.css';
 import '../styles/sections/hero-b-embed.css'; // CTA dorado con sello (html.cta-seal)
 import '../styles/typography.css'; // roles de texto (al final)
 import { IS_PREVIEW, SITE_URL, SHARE_IMAGE, FAVICON, APPLE_TOUCH_ICON } from '../data/site.js';
@@ -30,7 +29,7 @@ const shareImage = new URL(SHARE_IMAGE, SITE_URL).href;
 <html lang="es-PE" class={htmlClass}>
   <head>
     <meta charset="utf-8" />
-    <script is:inline>(function(){var h=document.documentElement.classList;h.add('js','cta-seal');if(h.contains('hero-v2'))return;try{var seen=sessionStorage.getItem('ricocat-hero-intro');if(!seen)h.add('has-preloader');if(seen){h.add('hero-static');}else if(!matchMedia('(prefers-reduced-motion: reduce)').matches){h.add('hero-intro','is-intro-pending');}}catch(e){}setTimeout(function(){if(h.contains('has-preloader')){h.remove('has-preloader','hero-intro','hero-intro-short','is-intro-pending');}},9000);})()</script>
+    <script is:inline>document.documentElement.classList.add('js','cta-seal');</script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#00C8DC" />
     <meta name="description" content={description} />
@@ -53,11 +52,11 @@ const shareImage = new URL(SHARE_IMAGE, SITE_URL).href;
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={shareImage} />
+      <link rel="preload" href="/fonts/a2-beckett-regular.otf" as="font" type="font/otf" crossorigin />
       <script is:inline src="/preloader-v2.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
-    <div class="preloader" data-preloader role="status" aria-live="polite"><span class="visually-hidden">Cargando</span><span class="preloader__pct" aria-hidden="true">0%</span></div>
     <slot />
     <script>
       import { initSmoothScroll } from '../scripts/smooth-scroll.js';
