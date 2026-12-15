@@ -1,11 +1,11 @@
 /* 03 "Alimento 100% completo" */
 .food {
-  --food-title-fs: clamp(2.75rem, 1.8rem + 4.2vw, 5.75rem);
+  --food-title-fs: min(clamp(3rem, 2rem + 4.7vw, 6.5rem), calc((100vw - 2.25rem) / 7.3)); /* más grande; en mobile, el máximo que cabe sin partir líneas */
   --card-border: 2px;
   --card-radius: 6px;
   --kibble-u: 1.25rem;
 
-  padding-block: clamp(4rem, 2.6rem + 6vw, 8.75rem);
+  padding-block: clamp(4rem, 2.6rem + 6vw, 8.75rem) clamp(2rem, 1rem + 3.5vw, 4.5rem); /* abajo: aire medido antes de Productos */
   overflow: hidden;
   overflow: clip;
   background: var(--color-mist);
@@ -46,14 +46,14 @@
 .food__body {
   display: grid;
   gap: clamp(2.5rem, 1.5rem + 4vw, 4rem);
-  margin-block-start: clamp(2.75rem, 2rem + 3vw, 6rem);
+  margin-block-start: clamp(2rem, 1.25rem + 2vw, 3.5rem); /* aire bajo el título */
 }
 
 /* Mesa con las tarjetas: coordenadas en % de un lienzo de 720×560 */
 .food__table {
   position: relative;
   justify-self: center;
-  inline-size: min(100% - var(--page-gutter) * 2, 26rem);
+  inline-size: min(100%, 28rem); /* mobile: de borde a borde para que las tarjetas se vean más grandes */
   aspect-ratio: 720 / 560;
 }
 
@@ -253,15 +253,15 @@ html:not(.js) .food__paw--rest { opacity: var(--food-paw-opacity); transform: no
   }
 
   .food__body {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 33rem);
-    column-gap: clamp(3rem, 7.4vw, 8rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); /* texto un poco más angosto → tarjetas más grandes */
+    column-gap: clamp(2.5rem, 4.5vw, 5rem);
     align-items: center;
-    padding-inline-end: max(clamp(2rem, 9vw, 10rem), calc(50vw - 46rem));
+    padding-inline-end: max(clamp(2rem, 7vw, 10rem), calc(50vw - 46rem));
   }
 
   .food__table {
     justify-self: end;
-    inline-size: min(100%, 64rem);
+    inline-size: min(100%, 70rem);
   }
 
   .food__content {
@@ -396,8 +396,96 @@ html:not(.js) .food__paw--rest { opacity: var(--food-paw-opacity); transform: no
 
 /* Pantallas grandes: título y textos de "Alimento 100%" un poco más contenidos (compensa el aumento de la base) */
 @media (min-width: 105em) {
-  .food { --food-title-fs: clamp(4rem, 3.6vw, 4.5rem); }
+  .food { --food-title-fs: clamp(4.5rem, 4vw, 5rem); }
   .food__title { font-size: var(--food-title-fs); }
   .food__lead { font-size: 1.125rem; }
   .food__text { font-size: 1rem; }
 }
+
+/* ============================================================
+   03 · Ajuste al diseño de Figma (frame "03 · Alimento 100% completo", 1440 px)
+   Collage 779 × 676 · columna de texto 520 · "Contribuye a:" en 2 columnas
+   ============================================================ */
+.food__lead { color: #0E2F6B; }
+.food__text { color: #4D6585; font-weight: 500; }
+
+/* Collage: proporciones y posiciones del Figma (en % del collage) */
+.food__table { aspect-ratio: 779 / 676; }
+.food__card {
+  border-color: #0B2F6B;
+  border-radius: 10px;
+  box-shadow: 0 10px 24px rgb(13 38 77 / 0.18);
+}
+.food__card--1 { --x: 1.8%; --y: 1.5%; --w: 38.5%; --card-rot: -4deg; aspect-ratio: 300 / 420; }
+.food__card--2 { --x: 28%; --y: 29.6%; --w: 42.4%; --card-rot: -2deg; aspect-ratio: 330 / 470; }
+.food__card--3 { --x: 56.6%; --y: 15.4%; --w: 41.1%; --card-rot: 5deg; aspect-ratio: 320 / 420; }
+
+/* "Contribuye a:" */
+.food__benefits {
+  margin-block-start: clamp(2rem, 1.25rem + 2.2vw, 3.5rem);
+  animation: slide-in var(--motion-dur-pop) var(--motion-ease-spring) both;
+  animation-delay: calc(var(--food-delay-content) + var(--motion-stagger) * 2);
+}
+.food__benefits-title {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #00326E;
+}
+.food__benefits-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.food__benefit {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  font-family: var(--font-body);
+  font-size: var(--fs-body-lg);
+  font-weight: 500;
+  line-height: 1.2;
+  color: #4D6585;
+}
+.food__benefit-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  border-radius: 50%;
+  background: #00326E;
+  color: #fff;
+}
+.food__benefit-icon .icon { inline-size: calc(var(--ico, 1.375rem) * var(--ico-k, 1)); block-size: calc(var(--ico, 1.375rem) * var(--ico-k, 1)); translate: 0 var(--ico-y, 0); }
+@media (max-width: 29.99em) {
+  .food__benefits-list { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+  .food__benefit-icon { inline-size: 2.75rem; block-size: 2.75rem; --ico-k: 0.92; }
+}
+
+@media (min-width: 75em) {
+  .food__body {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 32.5rem);
+    column-gap: clamp(3rem, 6.3vw, 7rem);
+    align-items: center; /* collage y columna derecha centrados en el mismo eje */
+    margin-block-start: 3rem;
+    padding-inline: 0.625rem max(2.5rem, calc(50vw - 46rem));
+  }
+  .food__table { justify-self: stretch; inline-size: 100%; max-inline-size: 60rem; }
+  .food__content:not(#_) { margin-block-start: 0; }
+  /* Columna derecha = texto + beneficios + croquetas; el collage se centra con toda la columna */
+  .food__actions:not(#_) { margin-block-start: 2.5rem; }
+  .food__actions .food__kibbles { margin-inline-end: 2.5rem; gap: 0.5rem; }
+}
+/* Figma: tarjetas sin degradado ni etiqueta @ricocat visible (el link a Instagram sigue ahí, con su nombre accesible) */
+.food__ig-link::before { content: none; }
+.food__ig-tag:not(#_) { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* El embed nunca recibe el mouse: sobre un iframe la rueda no mueve la página (se "trababa" el scroll).
+   Toda la tarjeta es el link a la publicación. */
+.food__ig-frame:not(#_) { pointer-events: none; }
+.food__ig-link:not(#_) { pointer-events: auto; cursor: pointer; }

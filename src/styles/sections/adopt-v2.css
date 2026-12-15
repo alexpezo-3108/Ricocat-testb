@@ -125,7 +125,7 @@
   .adopt__line { inline-size: fit-content; margin-inline: auto; }
 }
 
-.adopt { z-index: 20; isolation: isolate; }
+.adopt { z-index: 20; isolation: isolate; padding-block-start: clamp(5.75rem, 4rem + 6.5vw, 9.5rem); } /* más aire arriba (ajuste hecho en el artifact) */
 @media (max-width: 47.99em) { .adopt { padding-block-end: 3.5rem; } }
 
 @media (max-width: 47.99em) { .adopt__photo { margin-inline-start: 17%; } }
@@ -146,7 +146,7 @@
 }
 
 @media (max-width: 47.99em) {
-  .adopt { padding-block-start: 3rem; }
+  .adopt { padding-block-start: 4rem; }
   .adopt__inner { row-gap: 0; }
   .adopt__photo { margin-block-end: 2.75rem; }          /* aire justo para la cola del gatito */
   .adopt__content { gap: .875rem; padding-block-start: 0; }

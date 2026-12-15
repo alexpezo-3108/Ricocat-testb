@@ -4,7 +4,7 @@
 
 /* Párrafo grande: textos de sección */
 :is(.food__text, .food__lead, .adopt__text, .mixs__sub):not(#_) { font-size: var(--fs-body-lg); line-height: var(--lh-body-lg); }
-.food__lead:not(#_) { line-height: var(--lh-body); }
+.food__lead:not(#_) { font-size: clamp(1rem, 0.93rem + 0.2vw, 1.125rem); line-height: 1.55; } /* antetexto 18px (Figma) */
 .stage__desc:not(#_) { font-size: min(var(--fs-body-lg), calc(2.4 * var(--svh))); line-height: var(--lh-body); }
 
 /* Párrafo: textos de tarjetas */
