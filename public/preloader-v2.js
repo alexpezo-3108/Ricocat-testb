@@ -7,14 +7,14 @@
 (function () {
   var FONT_URL = (document.currentScript && document.currentScript.src || '').replace(/preloader-v2\.js.*$/, 'fonts/a2-beckett-regular.otf');
   // MAX = límite máximo: pase lo que pase, a los 8 s el preloader termina (la web sigue cargando detrás)
-  var KEY = 'ricocat-preloader-v2', MIN = 1400, MAX = 8000, FONT_MAX = 8000, HOLD = 450;
+  var KEY = 'ricocat-preloader-v2', MIN = 1400, MAX = 8000, FONT_MAX = 8000, HOLD = 180;
   var PLATE_WARM = 60; // frames del plato que deben estar listos (inicio de la animación)
   try { if (sessionStorage.getItem(KEY)) return; sessionStorage.setItem(KEY, '1'); } catch (e) {}
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var gateResolve; window.__heroGate = new Promise(function (r) { gateResolve = r; });
   var el = document.createElement('div');
   el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite');
-  el.style.cssText = 'position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:radial-gradient(60% 50% at 30% 30%,#3FE0EF 0%,rgba(63,224,239,0) 70%),radial-gradient(55% 55% at 75% 70%,#00B2C6 0%,rgba(0,178,198,0) 70%),#00C8DC;color:#fff;will-change:opacity';
+  el.style.cssText = 'position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:radial-gradient(60% 50% at 30% 30%,#3FE0EF 0%,rgba(63,224,239,0) 70%),radial-gradient(55% 55% at 75% 70%,#00B2C6 0%,rgba(0,178,198,0) 70%),#00C8DC;color:#fff;will-change:opacity,translate';
   el.innerHTML = '<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Cargando</span>'
     + '<span data-pct aria-hidden="true" style="visibility:hidden;font-family:\'A2 Beckett Preloader\';font-size:clamp(40px,5.5vw,84px);line-height:.9;letter-spacing:.01em;font-variant-numeric:tabular-nums;translate:0 .4em;transition:translate .5s cubic-bezier(.22,1,.36,1)">0%</span>';
   var html = document.documentElement; html.style.overflow = 'hidden';
@@ -75,13 +75,17 @@
     exit(false);
   }
   function exit(silent) {
-    gateResolve();
+    if (silent || reduced) { gateResolve(); el.style.opacity = '0'; clearInterval(keep); html.style.overflow = ''; el.remove(); return; }
     setTimeout(function () {
-      // Salida con fundido
-      el.style.transition = 'opacity .5s cubic-bezier(.4,0,.2,1)';
+      // Salida: el 100% sale disparado hacia arriba y la capa sube y se funde mientras entra el hero
+      gateResolve();
+      pct.style.transition = 'translate .38s cubic-bezier(.6,0,.4,1), scale .38s cubic-bezier(.6,0,.4,1)';
+      pct.style.translate = '0 -0.9em'; pct.style.scale = '0.86';
+      el.style.transition = 'opacity .42s cubic-bezier(.55,0,.45,1) .06s, translate .5s cubic-bezier(.7,0,.25,1)';
+      el.style.translate = '0 -7vh';
       el.style.opacity = '0';
-      setTimeout(function () { clearInterval(keep); html.style.overflow = ''; el.remove(); }, reduced ? 0 : 520);
-    }, silent || reduced ? 0 : HOLD);
+      setTimeout(function () { clearInterval(keep); html.style.overflow = ''; el.remove(); }, 520);
+    }, HOLD);
   }
   requestAnimationFrame(tick);
 })();
