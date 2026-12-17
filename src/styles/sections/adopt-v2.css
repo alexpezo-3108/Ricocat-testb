@@ -177,3 +177,5 @@
 @media (max-width: 47.99em) {
   .adopt .adopt__title { font-size: min(calc(min(3.25rem, 11.5vw) * 0.94), calc((100vw - 2.25rem) / 7.3)); }
 }
+/* Mobile: un poco menos de aire entre Adopta y el footer */
+@media (max-width: 47.99em) { .adopt.adopt { padding-block-end: 4.25rem; } }
