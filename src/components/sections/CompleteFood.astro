@@ -1,0 +1,69 @@
+---
+import { Image } from 'astro:assets';
+import Icon from '../ui/Icon.astro';
+import { benefits, cards, kibbles, pawSpots } from '../../data/complete-food.js';
+import '../../styles/sections/complete-food.css';
+
+---
+<section id="alimentos" class="food" aria-labelledby="food-title" data-food>
+  <h2 id="food-title" class="food__title">
+    <span class="food__title-line">La comida para gatos N°1</span>
+    <span class="food__title-line food__title-line--2">en los hogares del Perú</span>
+  </h2>
+
+  <div class="food__body">
+    <div class="food__table">
+      <div class="food__paws" aria-hidden="true">
+        {pawSpots.map((spot) => (
+          <span
+            class="food__paw food__paw--rest"
+            style={`--x: ${spot.x}%; --y: ${spot.y}%`}
+            data-paw
+            data-paw-rest
+          >
+            <Icon name="huella" />
+          </span>
+        ))}
+      </div>
+      {cards.map((card, i) => (
+        <figure class={`food__card food__card--${i + 1}`} aria-hidden={card.image ? undefined : 'true'}>
+          {card.image && (
+            <Image src={card.image} alt={card.alt} widths={[320, 480, 640]} sizes="(min-width: 75em) 25vw, 45vw" class="food__card-img" loading="lazy" />
+          )}
+        </figure>
+      ))}
+    </div>
+
+    <div class="food__content">
+      <p class="food__lead">Proteínas de alta calidad, vitaminas y minerales que fortalecen sus defensas.</p>
+      <p class="food__text">Ricocat es la marca líder en alimento para gatos del Perú, con más de 30 años brindando una nutrición 100% completa y balanceada, adecuada a las necesidades de cada gato en cada etapa de su vida.</p>
+      <div class="food__benefits">
+        <p class="food__benefits-title" id="food-benefits-title">Contribuye a:</p>
+        <ul class="food__benefits-list" role="list" aria-labelledby="food-benefits-title">
+          {benefits.map((b, i) => (
+            <li class="food__benefit" style={`--i: ${i}`}>
+              <span class="food__benefit-icon" aria-hidden="true" style={`--ico: ${b.size}rem; --ico-y: ${b.dy ?? 0}rem`}><Icon name={b.icon} /></span>
+              <span>{b.label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="food__actions">
+        <ul class="food__kibbles" role="list" aria-hidden="true">
+          {kibbles.map((kibble) => (
+            <li class={`food__kibble food__kibble--${kibble.id}`}>
+              <Image src={kibble.src} alt="" widths={[kibble.src.width]} loading="lazy" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initCompleteFood } from '../../scripts/complete-food.js';
+  import { initInstagramCards } from '../../scripts/instagram-cards.js';
+  initInstagramCards();
+  initCompleteFood();
+</script>

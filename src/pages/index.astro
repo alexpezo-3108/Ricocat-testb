@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/layout/SiteHeader.astro';
+// import Hero from '../components/sections/Hero.astro'; // Hero A guardado, sin usar
+import HeroV2 from '../components/sections/HeroV2.astro';
+// import HeroB from '../components/sections/HeroB.astro'; // Hero B guardado, sin usar
+// import NutritionBand from '../components/sections/NutritionBand.astro'; // reemplazado por TypesBand
+import CompleteFood from '../components/sections/CompleteFood.astro';
+import FoodTypes from '../components/sections/FoodTypes.astro';
+import LifeStage from '../components/sections/LifeStage.astro';
+import SiteFooter from '../components/layout/SiteFooter.astro';
+import WhereToBuy from '../components/layout/WhereToBuy.astro';
+import Adopt from '../components/sections/Adopt.astro';
+// import Store from '../components/sections/Store.astro'; // "Elige tu Ricocat" guardado, sin usar
+import TypesBand from '../components/sections/TypesBand.astro';
+// import ProductsRail from '../components/sections/ProductsRail.astro'; // carril "Productos" guardado, reemplazado por PortfolioStages
+import PortfolioStages from '../components/sections/PortfolioStages.astro';
+import { stages } from '../data/stages.js';
+import { SHOW_LIFE_STAGES } from '../data/site.js';
+---
+<BaseLayout
+  htmlClass="hero-v2"
+  title="Ricocat | Nutriendo el vínculo todos los días"
+  description="Alimento para gatos Ricocat: nutrición completa para cada etapa de vida."
+>
+  <SiteHeader />
+  <main id="contenido">
+    <HeroV2 />
+    <TypesBand />
+    {/* "La comida N°1" queda fija al llegar a su final y la hoja de Gatitos sube encima (ver .food-stack) */}
+    <div class="food-stack">
+      <CompleteFood />
+      {/* <ProductsRail /> */}
+      <PortfolioStages />
+    </div>
+    <FoodTypes />
+    {/* Etapas de vida: oculta (SHOW_LIFE_STAGES en src/data/site.js). El portafolio por etapa la reemplaza. */}
+    <div id="etapas" hidden={!SHOW_LIFE_STAGES}>
+      {stages.map((stage) => <LifeStage stage={stage} />)}
+    </div>
+    {/* <Store /> */}
+    <Adopt />
+  </main>
+  <SiteFooter />
+  <WhereToBuy />
+</BaseLayout>
