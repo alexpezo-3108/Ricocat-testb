@@ -72,7 +72,7 @@ export const PORTFOLIO_STAGES = [
   },
   {
     id: 'esterilizados', name: 'Esterilizados', sub: 'Alimento seco y húmedo',
-    palette: 'marron', accent: 600, ms: 0.933,
+    palette: 'marron', accent: 600, ms: 0.78,
     products: [
       { main: true, name: 'Receta única', tag: 'Seco', pack: 'bag', img: '/portafolio/e-bolsa.webp', h: 290, ing: bagIng(6), buy: { id: 'p6' } },
       { name: 'Paté esterilizados', tag: 'Húmedo · Lata', pack: 'can', img: '/portafolio/e-pate.webp', h: 140, ing: ING.pate, buy: { id: 'p7', variant: 'esterilizados', option: 'lata' } },
