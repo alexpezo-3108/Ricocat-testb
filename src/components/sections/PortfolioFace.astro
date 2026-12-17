@@ -31,7 +31,7 @@ const productStyle = (p) => {
 <ul class="pstage__benefits" role="list" aria-label={`Beneficios de Ricocat ${s.name}: ${s.sub}`}>
   {s.benefits.map((b) => (
     <li class="pstage__benefit">
-      <span class="pstage__bicon" aria-hidden="true"><Icon name={b.icon} /></span>
+      <span class="pstage__bicon" data-icon={b.icon} aria-hidden="true"><Icon name={b.icon} /></span>
       <p class="pstage__btext"><strong>{b.bold}</strong> <span>{b.rest}</span></p>
     </li>
   ))}

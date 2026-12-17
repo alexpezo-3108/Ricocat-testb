@@ -33,7 +33,7 @@
   position: relative;
   block-size: 100%;
   display: flex; flex-direction: column; align-items: center;
-  padding: calc(112 * var(--u)) calc(96 * var(--u)) calc(77 * var(--u));
+  padding: calc(112 * var(--u)) calc(96 * var(--u)) calc(100 * var(--u));
   box-sizing: border-box;
   border-radius: var(--radius);
   overflow: hidden;
@@ -175,7 +175,7 @@
   flex: none;
   inline-size: min(100%, calc(1216 * var(--u)));
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: calc(16 * var(--u));
-  margin: 0; padding: calc(30 * var(--u)) 0 0; list-style: none;
+  margin: 0; padding: calc(44 * var(--u)) 0 0; list-style: none;
   border-block-start: 1px solid color-mix(in srgb, var(--c) 15%, transparent);
 }
 .pstage__benefit { display: flex; align-items: center; gap: calc(16 * var(--u)); }
@@ -188,6 +188,8 @@
 }
 .pstage__bicon .icon { inline-size: 47%; block-size: 47%; display: grid; place-items: center; }
 .pstage__bicon .icon svg { inline-size: 100%; block-size: 100%; }
+/* estos dos íconos traen mucho margen dentro de su dibujo: se agrandan para igualar a los demás */
+.pstage__bicon:is([data-icon="icono-tipos-control-bolas-de-pelo"], [data-icon="icono-tipos-previene-calculos"]) .icon { inline-size: 74%; block-size: 74%; }
 .pstage__btext { margin: 0; font-family: var(--font-body); line-height: 1.2; }
 .pstage__btext strong { display: block; font-weight: 700; font-size: max(1.0625rem, calc(19 * var(--u))); }
 .pstage__btext span { display: block; font-weight: 400; font-size: max(0.9375rem, calc(16 * var(--u))); }
@@ -219,10 +221,10 @@
     --radius: 20px;
   }
   /* productos un poco más chicos para dar aire a los beneficios; la entrada arranca antes */
-  .pstage__sheet { --media-h: calc(268 * var(--ms)); --prod-k: calc(var(--ms) * 0.88); --t0: 30ms; --step: 60ms; }
+  .pstage__sheet { --media-h: calc(250 * var(--ms)); --prod-k: calc(var(--ms) * 0.84); --t0: 30ms; --step: 60ms; }
   .js .pstage__face[data-face="1"] { --t0: 20ms; }
   .pstage__card {
-    padding: calc(36 * var(--u)) calc(16 * var(--u)) calc(28 * var(--u));
+    padding: calc(36 * var(--u)) calc(16 * var(--u)) calc(44 * var(--u));
     overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; /* si en una pantalla muy chica no entra: scroll dentro de la hoja */
   }
   .pstage__card::-webkit-scrollbar { display: none; }
@@ -243,11 +245,12 @@
     inline-size: 100%;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: calc(14 * var(--u)); row-gap: calc(26 * var(--u));
-    padding: calc(24 * var(--u)) calc(6 * var(--u)) 0;
+    padding: calc(34 * var(--u)) calc(6 * var(--u)) 0;
   }
   .pstage__benefit { flex-direction: row; align-items: center; justify-content: flex-start; gap: calc(10 * var(--u)); text-align: start; }
   .pstage__bicon { inline-size: max(38px, calc(48 * var(--u))); }
   .pstage__bicon .icon { inline-size: 45%; block-size: 45%; }
+  .pstage__bicon:is([data-icon="icono-tipos-control-bolas-de-pelo"], [data-icon="icono-tipos-previene-calculos"]) .icon { inline-size: 72%; block-size: 72%; }
   .pstage__btext { min-inline-size: 0; }
   .pstage__btext strong { display: block; font-size: max(15.5px, calc(17.5 * var(--u))); line-height: 1.15; }
   .pstage__btext span { display: block; font-size: max(13.5px, calc(15 * var(--u))); line-height: 1.25; margin-block-start: 2px; }
@@ -327,7 +330,7 @@
   will-change: translate, scale;
   transform-origin: 50% 55%;
   display: flex; flex-direction: column; align-items: center;
-  padding: 0 calc(96 * var(--u)) calc(77 * var(--u)); box-sizing: border-box;
+  padding: 0 calc(96 * var(--u)) calc(100 * var(--u)); box-sizing: border-box;
   color: var(--c);
 }
 .pstage__name--face { display: none; }
@@ -341,7 +344,7 @@
   /* Mobile: igual que desktop, el título "Adultos" queda fijo y debajo se desliza el contenido (seco → húmedo) */
   .pstage__sheet--duo .pstage__card { overflow: clip; }
   .pstage__head--duo { padding-block-start: calc(36 * var(--u)); }
-  .pstage__face { padding: 0 calc(16 * var(--u)) calc(28 * var(--u)); }
+  .pstage__face { padding: 0 calc(16 * var(--u)) calc(44 * var(--u)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .js .pstage__face[data-face="1"]:not(.is-in) :is(.pstage__fig, .pstage__contact, .pstage__halo, .pstage__bicon, .pstage__ing) { scale: 1; }
