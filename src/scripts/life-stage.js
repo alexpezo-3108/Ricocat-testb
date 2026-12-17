@@ -1,5 +1,6 @@
 // Etapas de vida: entrada al verse, CTA → selector de tiendas, y cambio de sabor (si hay varios).
 export function initLifeStages() {
+  if (document.getElementById('etapas')?.hidden) return; // sección oculta (SHOW_LIFE_STAGES = false): sin listeners
   document.querySelectorAll('[data-stage]').forEach(setup);
   initStageCards(document.getElementById('etapas'));
 }

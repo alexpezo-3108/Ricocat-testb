@@ -526,8 +526,7 @@ html:not(.js) .food__paw--rest { opacity: var(--food-paw-opacity); transform: no
 @media (hover: hover) and (pointer: fine) {
   .food__ig-link::after {
     content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-    background: rgb(4 22 50 / 0);
-    -webkit-backdrop-filter: blur(0); backdrop-filter: blur(0);
+    background: rgb(0 0 0 / 0);
     transition: background-color 0.35s ease, backdrop-filter 0.35s ease, -webkit-backdrop-filter 0.35s ease;
   }
   .food__ig-hover {
@@ -537,9 +536,9 @@ html:not(.js) .food__paw--rest { opacity: var(--food-paw-opacity); transform: no
     text-transform: uppercase; letter-spacing: 0.03em; text-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
     pointer-events: none;
   }
-  .food__ig-hover img, .food__ig-hover span { scale: 0; transition: scale 0.45s var(--motion-ease-pop); }
+  .food__ig-hover :is(svg, span) { scale: 0; transition: scale 0.45s var(--motion-ease-pop); }
   .food__ig-hover span { transition-delay: 0.05s; }
-  .food__ig-hover img { inline-size: 2rem; block-size: 2rem; }
-  .food__card--ig:is(:hover, :focus-within) .food__ig-link::after { background: rgb(4 22 50 / 0.32); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
-  .food__card--ig:is(:hover, :focus-within) .food__ig-hover :is(img, span) { scale: 1; }
+  .food__ig-glyph { display: block; inline-size: 2rem; block-size: 2rem; color: #fff; filter: drop-shadow(0 1px 3px rgb(0 0 0 / 0.35)); }
+  .food__card--ig:is(:hover, :focus-within) .food__ig-link::after { background: rgb(0 0 0 / 0.5); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  .food__card--ig:is(:hover, :focus-within) .food__ig-hover :is(svg, span) { scale: 1; }
 }

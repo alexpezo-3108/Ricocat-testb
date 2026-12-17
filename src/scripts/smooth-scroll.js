@@ -23,6 +23,10 @@ export async function initSmoothScroll() {
     const locked = document.documentElement.classList.contains('is-locked') || !!document.querySelector('dialog[open]');
     if (locked) lenis.stop(); else lenis.start();
   };
-  new MutationObserver(sync).observe(document.documentElement, { attributes: true, attributeFilter: ['class'], subtree: true });
+  // Solo se observa lo necesario: la clase de <html> (is-locked) y el atributo open de los <dialog>.
+  // (Antes se observaban todas las clases de la página, que cambian a cada rato con animaciones y cursor.)
+  const mo = new MutationObserver(sync);
+  mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  document.querySelectorAll('dialog').forEach((d) => mo.observe(d, { attributes: true, attributeFilter: ['open'] }));
   return lenis;
 }

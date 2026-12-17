@@ -6,6 +6,9 @@
  *            accent = tono sólido de la etapa (títulos, etiquetas, íconos); el fondo usa -50/-200 de la misma escala · ms = escala de los productos en mobile (alto de la caja / 300)
  *            products = fila centrada; el primero con main: true va más grande (salvo Adultos seco: todos iguales)
  *            benefits = mismos beneficios que tenía "Etapas de vida" (src/data/stages.js)
+ *            group = etapas con el mismo group forman UNA hoja de dos caras (Adultos: seco → húmedo).
+ *                    Desktop: el contenido se desliza en horizontal con el scroll. Mobile: seco arriba y húmedo abajo.
+ *                    Para volver a dos hojas separadas, quitar group.
  * Por producto: img = public/portafolio/ (recortadas al contenido) · h = alto del producto en px de diseño (desktop 1440)
  *            pack = bag | can | pouch (posición de los ingredientes) · tag = etiqueta (null = sin etiqueta, como en Figma)
  *            ing = ingredientes { below?, top } (los mismos del carril anterior, public/productos/)
@@ -36,7 +39,7 @@ export const PORTFOLIO_STAGES = [
     ],
   },
   {
-    id: 'adultos-seco', name: 'Adultos', sub: 'Alimento seco',
+    id: 'adultos-seco', group: 'adultos', name: 'Adultos', sub: 'Alimento seco',
     palette: 'azul', accent: 600, ms: 0.683, even: true,
     products: [
       { name: 'Atún, sardina y trucha', tag: null, pack: 'bag', img: '/portafolio/a-atun.webp', h: 290, ing: bagIng(2), buy: { id: 'p2' } },
@@ -52,7 +55,7 @@ export const PORTFOLIO_STAGES = [
     ],
   },
   {
-    id: 'adultos-humedo', name: 'Adultos', sub: 'Alimento húmedo',
+    id: 'adultos-humedo', group: 'adultos', name: 'Adultos', sub: 'Alimento húmedo',
     palette: 'guinda', accent: 400, ms: 0.683,
     products: [
       { main: true, name: 'Paté', tag: 'Lata', pack: 'can', img: '/portafolio/h-pate.webp', h: 220, ing: ING.pate, buy: { id: 'p7', variant: 'higado-pollo', option: 'lata' } },

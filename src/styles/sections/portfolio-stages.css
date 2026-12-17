@@ -16,10 +16,7 @@
 .food-stack > .food {
   position: sticky; inset-block-start: var(--food-top, 0px); z-index: 0;
 }
-.food-stack > .food::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: rgb(255 255 255 / clamp(0, (var(--covered, 0) - 0.5) * 2, 1));
-}
+.food__wash { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: #fff; opacity: 0; will-change: opacity; }
 .pstage__sheet {
   position: sticky; inset-block-start: 0;
   block-size: calc(100 * var(--svh));
@@ -46,7 +43,8 @@
     radial-gradient(ellipse 55.5% 60% at 50% 36%, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0)),
     linear-gradient(180deg, color-mix(in srgb, var(--c50) 30%, #fff) 0%, color-mix(in srgb, var(--c50) 85%, #fff) 45%, color-mix(in srgb, var(--c200) 25%, var(--c50)) 100%);
   transform-origin: 50% 0;
-  scale: calc(1 - 0.04 * var(--under, 0));
+  will-change: scale;   /* la escala la escribe portfolio-stages.js mientras la hoja siguiente sube */
+  contain: paint;       /* lo que cambia dentro de una hoja no repinta el resto de la página */
 }
 /* Color inferior: al llegar a la hoja arranca más suave y bajo, y en ~1,3 s sube e intensifica hasta su punto */
 .pstage__card { isolation: isolate; }
@@ -54,14 +52,17 @@
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: radial-gradient(ellipse 110% 68% at 50% 108%, color-mix(in srgb, var(--c200) 90%, var(--sh)) 0%, color-mix(in srgb, var(--c200) 50%, var(--c50)) 40%, transparent 78%);
   transform-origin: 50% 100%;
-  transition: scale 1.3s cubic-bezier(.22, 1, .36, 1) 0.1s, opacity 1.3s cubic-bezier(.22, 1, .36, 1) 0.1s;
 }
-.js .pstage__sheet:not(.is-in) .pstage__card::before { scale: 1 0.55; opacity: 0.45; }
-/* la hoja que queda debajo se oscurece un poco mientras la tapan */
-.pstage__card::after {
-  content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none;
-  background: rgb(0 12 32 / calc(0.22 * var(--under, 0)));
+/* Al entrar la hoja, el color sube desde abajo: casi blanco → se intensifica con un pequeño rebote → se asienta */
+.js .pstage__sheet:not(.is-in) .pstage__card::before { scale: 1 0.2; opacity: 0.08; }
+.js .pstage__sheet.is-in .pstage__card::before { animation: pstage-tint 1.9s cubic-bezier(.22, 1, .36, 1) 0.25s both; }
+@keyframes pstage-tint {
+  from { scale: 1 0.2; opacity: 0.08; }
+  55% { scale: 1 1.14; opacity: 1; }
+  to { scale: 1 1; opacity: 1; }
 }
+/* la hoja que queda debajo se oscurece un poco mientras la tapan (opacity la escribe portfolio-stages.js) */
+.pstage__dim { position: absolute; inset: 0; z-index: 5; pointer-events: none; background: rgb(0 12 32 / 0.22); opacity: 0; will-change: opacity; border-radius: inherit; }
 
 /* Títulos */
 .pstage__head { text-align: center; }
@@ -153,20 +154,20 @@
 
 /* Etiqueta y nombre */
 .pstage__tag {
-  padding: calc(5 * var(--u)) calc(12 * var(--u)) calc(4 * var(--u));
-  border-radius: calc(4 * var(--u));
+  padding: max(0.3rem, calc(6 * var(--u))) max(0.7rem, calc(13 * var(--u))) max(0.25rem, calc(5 * var(--u)));
+  border-radius: max(4px, calc(4 * var(--u)));
   background: var(--c); color: var(--color-white);
   font-family: var(--font-display); font-weight: 400;
-  font-size: max(11px, calc(15 * var(--u))); line-height: 1; letter-spacing: 0;
+  font-size: max(0.9375rem, calc(18 * var(--u))); line-height: 1; letter-spacing: 0.03em; /* etiqueta legible también en pantallas grandes */
   text-transform: uppercase; white-space: nowrap;
 }
 .pstage__pname {
   margin: 0;
   font-family: var(--font-display); font-weight: 400;
-  font-size: max(14px, calc(24 * var(--u))); line-height: 1; letter-spacing: 0;
+  font-size: max(1.125rem, calc(26 * var(--u))); line-height: 1; letter-spacing: 0.01em;
   text-align: center; text-transform: uppercase;
 }
-.pstage__product.is-main .pstage__pname { font-size: max(16px, calc(30 * var(--u))); }
+.pstage__product.is-main .pstage__pname { font-size: max(1.375rem, calc(32 * var(--u))); }
 .pstage__buy[hidden] { display: none; } /* "Comprar" desactivado (BUY_ENABLED en src/data/portfolio-stages.js) */
 
 /* Beneficios: línea divisoria + 4 en fila */
@@ -188,8 +189,8 @@
 .pstage__bicon .icon { inline-size: 47%; block-size: 47%; display: grid; place-items: center; }
 .pstage__bicon .icon svg { inline-size: 100%; block-size: 100%; }
 .pstage__btext { margin: 0; font-family: var(--font-body); line-height: 1.2; }
-.pstage__btext strong { display: block; font-weight: 700; font-size: max(14px, calc(18 * var(--u))); }
-.pstage__btext span { display: block; font-weight: 400; font-size: max(13px, calc(15 * var(--u))); }
+.pstage__btext strong { display: block; font-weight: 700; font-size: max(1.0625rem, calc(19 * var(--u))); }
+.pstage__btext span { display: block; font-weight: 400; font-size: max(0.9375rem, calc(16 * var(--u))); }
 
 /* Entrada: productos e íconos crecen de 0 a 100 (mismo motion que el resto del sitio) */
 /* Entrada de cada hoja (sin fades, todo 0 → 100 con el rebote del sitio):
@@ -233,8 +234,8 @@
     margin: calc(24 * var(--u)) 0 calc(24 * var(--u));
   }
   .pstage__product, .pstage__product.is-main { inline-size: calc(184 * var(--u)); gap: calc(8 * var(--u)); }
-  .pstage__tag { padding: calc(3.8 * var(--u)) calc(9.2 * var(--u)) calc(3.2 * var(--u)); font-size: max(10px, calc(12 * var(--u))); }
-  .pstage__pname, .pstage__product.is-main .pstage__pname { font-size: max(13px, calc(16 * var(--u))); }
+  .pstage__tag { padding: max(3px, calc(4.2 * var(--u))) max(8px, calc(10 * var(--u))) max(2.5px, calc(3.5 * var(--u))); font-size: max(11.5px, calc(13 * var(--u))); }
+  .pstage__pname, .pstage__product.is-main .pstage__pname { font-size: max(13.5px, calc(16.5 * var(--u))); }
   .pstage__benefits {
     inline-size: 100%;
     column-gap: calc(4 * var(--u));
@@ -243,14 +244,14 @@
   .pstage__benefit { flex-direction: column; justify-content: flex-start; gap: calc(8 * var(--u)); text-align: center; }
   .pstage__bicon { inline-size: max(32px, calc(40 * var(--u))); }
   .pstage__bicon .icon { inline-size: 45%; block-size: 45%; }
-  .pstage__btext strong { font-size: max(12px, calc(13 * var(--u))); }
-  .pstage__btext span { font-size: max(11px, calc(12 * var(--u))); }
+  .pstage__btext strong { font-size: max(12.5px, calc(13.5 * var(--u))); }
+  .pstage__btext span { font-size: max(11.5px, calc(12.5 * var(--u))); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .js .pstage__sheet:not(.is-in) :is(.pstage__name, .pstage__sub, .pstage__fig, .pstage__bicon, .pstage__ing) { scale: 1; }
   .js .pstage__sheet:not(.is-in) .pstage__btext { clip-path: none; }
-  .pstage__name, .pstage__sub, .pstage__fig, .pstage__bicon, .pstage__btext, .pstage__ing, .pstage__img, .pstage__card::before { transition: none !important; }
+  .pstage__name, .pstage__sub, .pstage__fig, .pstage__bicon, .pstage__btext, .pstage__ing, .pstage__img, .pstage__card::before { transition: none !important; animation: none !important; }
   .js .pstage__sheet:not(.is-in) .pstage__card::before { scale: 1; opacity: 1; }
 }
 
@@ -264,3 +265,95 @@
   box-shadow: 0 -18px 48px rgb(0 20 50 / 0.3);
 }
 @media (max-width: 47.99em) { .food-stack + .types { border-radius: 32px 32px 0 0; } }
+
+/* Beneficios "vivos" (por ahora solo Gatitos): tras la entrada, los íconos dan un saltito de escala en cadena,
+   de izquierda a derecha, cada ~4,5 s. Usa transform (no choca con la escala de entrada). */
+#portafolio-gatitos.is-in .pstage__bicon {
+  animation: pstage-hop 4.5s ease-in-out infinite;
+  animation-delay: calc(2.2s + var(--b, 0) * 0.14s);
+}
+@keyframes pstage-hop {
+  0%, 12%, 100% { transform: scale(1); }
+  4% { transform: scale(1.16); }
+  8% { transform: scale(0.97); }
+}
+@media (prefers-reduced-motion: reduce) { #portafolio-gatitos.is-in .pstage__bicon { animation: none; } }
+
+/* ================= Hoja de dos caras: ADULTOS (seco → húmedo) =================
+   Desktop: la hoja mide 2 pantallas de scroll. Sube como las demás, se queda fija y, con la segunda pantalla,
+   el contenido se desliza en horizontal: sale el seco por la izquierda y entra el húmedo por la derecha.
+   El título "ADULTOS" no se mueve; su color y el fondo pasan de azul a guinda. Luego Esterilizados sube encima.
+   Mobile: una sola tarjeta alta con el seco arriba y el húmedo abajo (scroll normal), y después Esterilizados.
+   portfolio-stages.js escribe el avance (translate de la pista, --p del título y opacity del fondo guinda). */
+.pstage__sheet--duo {
+  block-size: calc(200 * var(--svh));
+  inset-block-start: calc(-100 * var(--svh)); /* se queda fija recién con su final a la vista */
+  padding: 0; background: none; box-shadow: none; border-radius: 0;
+}
+.pstage__duo-pin {
+  position: sticky; inset-block-start: 0;
+  block-size: calc(100 * var(--svh));
+  padding: var(--pad); box-sizing: border-box;
+  background: var(--color-white);
+  border-radius: calc(var(--radius) + var(--pad)) calc(var(--radius) + var(--pad)) 0 0;
+  box-shadow: 0 -16px 44px rgb(0 20 50 / 0.14);
+}
+.pstage__sheet--duo .pstage__card { padding: 0; align-items: stretch; }
+.pstage__head--duo { padding-block-start: calc(112 * var(--u)); }
+.pstage__name[data-duo-title] { color: color-mix(in srgb, var(--cb) calc(var(--p, 0) * 100%), var(--c)); }
+/* fondo de la cara húmeda: mismas capas que la tarjeta, con la paleta guinda; aparece según el avance */
+.pstage__bgb {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; will-change: opacity;
+  background:
+    radial-gradient(ellipse 110% 68% at 50% 108%, color-mix(in srgb, var(--c200) 90%, var(--sh)) 0%, color-mix(in srgb, var(--c200) 50%, var(--c50)) 40%, transparent 78%),
+    radial-gradient(ellipse 55.5% 60% at 50% 36%, rgb(255 255 255 / 0.6), rgb(255 255 255 / 0)),
+    linear-gradient(180deg, color-mix(in srgb, var(--c50) 30%, #fff) 0%, color-mix(in srgb, var(--c50) 85%, #fff) 45%, color-mix(in srgb, var(--c200) 25%, var(--c50)) 100%);
+}
+.pstage__faces {
+  position: relative;
+  flex: 1 1 auto; min-block-size: 0;
+}
+/* Desktop: las dos caras están superpuestas; JS mueve cada una por separado (la que sale acelera al irse,
+   la que entra frena al llegar) y les da una escala sutil (0,94 → 1). */
+.pstage__face .pstage__product { transform-origin: 50% 80%; }
+.pstage__face :is(.pstage__product, .pstage__benefit) { will-change: scale; }
+.pstage__face {
+  position: absolute; inset: 0;
+  will-change: translate, scale;
+  transform-origin: 50% 55%;
+  display: flex; flex-direction: column; align-items: center;
+  padding: 0 calc(96 * var(--u)) calc(77 * var(--u)); box-sizing: border-box;
+  color: var(--c);
+}
+.pstage__name--face { display: none; }
+.pstage__face-head { text-align: center; }
+/* entrada de la cara húmeda: cuando se desliza hasta el centro (desktop) o al llegar a ella (mobile) */
+.js .pstage__face[data-face="1"]:not(.is-in) :is(.pstage__fig, .pstage__bicon, .pstage__ing) { scale: 0; }
+.js .pstage__face[data-face="1"]:not(.is-in) .pstage__btext { clip-path: inset(-10% 110% -10% -10%); }
+.js .pstage__face[data-face="1"] { --t0: 60ms; }
+
+@media (max-width: 47.99em) {
+  .pstage__duo-pin { position: relative; block-size: 100%; }
+  .pstage__sheet--duo .pstage__card { overflow: clip; padding: 0; }
+  .pstage__head--duo, .pstage__bgb { display: none; }
+  .pstage__faces { display: block; inline-size: 100%; block-size: 100%; }
+  .pstage__face {
+    position: relative; inset: auto; translate: none !important; scale: none !important;
+  }
+  .pstage__face :is(.pstage__product, .pstage__benefit) { scale: none !important; will-change: auto; }
+  .pstage__face {
+    inline-size: 100%; block-size: 50%;
+    padding: calc(36 * var(--u)) calc(16 * var(--u)) calc(28 * var(--u));
+  }
+  .pstage__name--face { display: block; }
+  /* el húmedo continúa la misma tarjeta: su fondo guinda nace suave desde el azul de arriba */
+  .pstage__face[data-face="1"] {
+    background:
+      radial-gradient(ellipse 110% 60% at 50% 108%, color-mix(in srgb, var(--c200) 90%, var(--sh)) 0%, color-mix(in srgb, var(--c200) 50%, var(--c50)) 40%, transparent 78%),
+      linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--c50) 70%, #fff) 14%, color-mix(in srgb, var(--c50) 85%, #fff) 50%, color-mix(in srgb, var(--c200) 25%, var(--c50)) 100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .pstage__face[data-face="1"]:not(.is-in) :is(.pstage__fig, .pstage__bicon, .pstage__ing) { scale: 1; }
+  .js .pstage__face[data-face="1"]:not(.is-in) .pstage__btext { clip-path: none; }
+}

@@ -17,7 +17,8 @@ const lum = (bg) => {
   const [r, g, b] = c.map(Number);
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
-const sections = () => [...document.querySelectorAll('main > *, body > footer, [data-footer]')];
+let secList = null;
+const sections = () => secList || (secList = [...document.querySelectorAll('main > *, body > footer, [data-footer]')]);
 const isDarkAt = (x, y) => {
   const sec = sections().filter((s) => { const r = s.getBoundingClientRect(); return r.top <= y && r.bottom >= y && r.left <= x && r.right >= x; }).pop();
   // Footer: su fondo es un degradado cortado (claro arriba, azul desde la mitad del bodegón)
@@ -26,6 +27,7 @@ const isDarkAt = (x, y) => {
     return art ? y > art.top + art.height / 2 : true;
   }
   let el = document.elementFromPoint(x, y);
+  if (el?.closest('.food__card--ig') && matchMedia('(hover: hover)').matches) return true; // foto de Instagram con el hover oscuro
   if (sec && (!el || !sec.contains(el))) el = sec; // la capa visible no recibe el puntero: se usa la sección
   while (el && el !== document.documentElement) {
     const L = lum(getComputedStyle(el).backgroundColor);
@@ -58,5 +60,6 @@ export function initLiquidCursor() {
     if (d !== inv) { inv = d; cursor.el.classList.toggle('-inverse', d); }
   };
   addEventListener('mousemove', (e) => { x = e.clientX; y = e.clientY; if (!raf) raf = requestAnimationFrame(check); }, { passive: true });
-  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(check); }, { passive: true });
+  let st = 0;
+  addEventListener('scroll', () => { clearTimeout(st); st = setTimeout(() => { if (!raf) raf = requestAnimationFrame(check); }, 120); }, { passive: true }); // tras el scroll, no en cada cuadro
 }

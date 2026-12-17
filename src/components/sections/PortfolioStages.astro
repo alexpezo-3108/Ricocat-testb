@@ -1,59 +1,66 @@
 ---
-import Icon from '../ui/Icon.astro';
-import { PORTFOLIO_STAGES, IMG_SIZES, BUY_ENABLED } from '../../data/portfolio-stages.js';
+import PortfolioFace from './PortfolioFace.astro';
+import { PORTFOLIO_STAGES, BUY_ENABLED } from '../../data/portfolio-stages.js';
 import '../../styles/sections/portfolio-stages.css';
 
-/** Portafolio por etapa de vida: 4 hojas que pasan una sobre otra (sticky). Datos en src/data/portfolio-stages.js. */
+/** Portafolio por etapa de vida: hojas que pasan una sobre otra (sticky). Datos en src/data/portfolio-stages.js.
+ *  Etapas con el mismo `group` (Adultos) forman una sola hoja de dos caras: seco → húmedo. */
+const palette = (s) =>
+  `--c: var(--${s.palette}-${s.accent}); --c50: var(--${s.palette}-50); --c200: var(--${s.palette}-200); --sh: var(--${s.palette}-400); --ms: ${s.ms}`;
 const sheetStyle = (s) =>
-  `--c: var(--${s.palette}-${s.accent}); --c50: var(--${s.palette}-50); --c200: var(--${s.palette}-200); --sh: var(--${s.palette}-400); --ms: ${s.ms}; ` +
+  `${palette(s)}; ` +
   // título: 220/92 px de diseño (desktop/mobile); nombres largos (Esterilizados) 180/70, como en Figma
   (s.name.length > 9 ? '--nfs-d: 180; --nfs-m: 70' : '--nfs-d: 220; --nfs-m: 92');
-const productStyle = (p) => {
-  const [w, h] = IMG_SIZES[p.img] ?? [1, 1];
-  return `--h: ${p.h}; --ar: ${(w / h).toFixed(4)}`;
-};
+
+// Agrupa etapas consecutivas con el mismo group en una sola hoja
+const sheets = [];
+for (const s of PORTFOLIO_STAGES) {
+  const prev = sheets[sheets.length - 1];
+  if (s.group && prev?.group === s.group) prev.faces.push(s);
+  else sheets.push({ group: s.group, faces: [s] });
+}
 ---
 <section id="productos" class="pstage" aria-labelledby="pstage-title" data-pstage data-buy={BUY_ENABLED ? 'on' : 'off'}>
   <h2 id="pstage-title" class="visually-hidden">Portafolio Ricocat por etapa de vida</h2>
-  {PORTFOLIO_STAGES.map((s, si) => (
-    <article id={`portafolio-${s.id}`} class:list={['pstage__sheet', { 'pstage__sheet--even': s.even }]} style={sheetStyle(s)} data-count={s.products.length} data-pstage-sheet aria-labelledby={`pstage-${s.id}-name`}>
-      <div class="pstage__card">
-        <header class="pstage__head">
-          <h3 id={`pstage-${s.id}-name`} class="pstage__name">{s.name}</h3>
-          <p class="pstage__sub">{s.sub}</p>
-        </header>
-
-        <ul class="pstage__products" role="list" data-count={s.products.length}>
-          {s.products.map((p, i) => (
-            <li class:list={['pstage__product', { 'is-main': p.main }]} data-pack={p.pack} style={`${productStyle(p)}; --i: ${i}`} tabindex="0">
-              <div class="pstage__media">
-                {p.main && <span class="pstage__halo" aria-hidden="true"></span>}
-                <span class="pstage__contact" aria-hidden="true"></span>
-                <span class="pstage__fig">
-                  {p.ing?.below && <img class="pstage__ing pstage__ing--below" src={p.ing.below} alt="" aria-hidden="true" width="400" height="400" loading="lazy" decoding="async" />}
-                  <img class="pstage__img" src={p.img} alt={`Ricocat ${s.name} ${p.name}`} width={IMG_SIZES[p.img]?.[0]} height={IMG_SIZES[p.img]?.[1]} loading={si === 0 ? 'eager' : 'lazy'} decoding="async" />
-                  {p.ing?.top && <img class="pstage__ing pstage__ing--top" src={p.ing.top} alt="" aria-hidden="true" width="400" height="400" loading="lazy" decoding="async" />}
-                </span>
-              </div>
-              {p.tag && <span class="pstage__tag">{p.tag}</span>}
-              <p class="pstage__pname">{p.name}</p>
-              {/* "Comprar": oculto mientras BUY_ENABLED = false (se reactiva desde src/data/portfolio-stages.js) */}
-              <button type="button" class="btn pstage__buy" data-pstage-buy data-id={p.buy?.id} data-variant={p.buy?.variant} data-option={p.buy?.option} hidden={!BUY_ENABLED} aria-label={`Comprar Ricocat ${s.name} ${p.name}`}>Comprar</button>
-            </li>
-          ))}
-        </ul>
-
-        <ul class="pstage__benefits" role="list" aria-label={`Beneficios de Ricocat ${s.name}: ${s.sub}`}>
-          {s.benefits.map((b) => (
-            <li class="pstage__benefit">
-              <span class="pstage__bicon" aria-hidden="true"><Icon name={b.icon} /></span>
-              <p class="pstage__btext"><strong>{b.bold}</strong> <span>{b.rest}</span></p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </article>
-  ))}
+  {sheets.map((sh, si) => {
+    const s = sh.faces[0];
+    if (sh.faces.length === 1) return (
+      <article id={`portafolio-${s.id}`} class:list={['pstage__sheet', { 'pstage__sheet--even': s.even }]} style={sheetStyle(s)} data-count={s.products.length} data-pstage-sheet aria-labelledby={`pstage-${s.id}-name`}>
+        <div class="pstage__card">
+          <header class="pstage__head">
+            <h3 id={`pstage-${s.id}-name`} class="pstage__name">{s.name}</h3>
+            <p class="pstage__sub">{s.sub}</p>
+          </header>
+          <PortfolioFace s={s} eager={si === 0} />
+        </div>
+      </article>
+    );
+    // Hoja de dos caras (Adultos): desktop = deslizamiento horizontal con el scroll; mobile = seco arriba, húmedo abajo
+    const b = sh.faces[1];
+    return (
+      <article id={`portafolio-${sh.group}`} class="pstage__sheet pstage__sheet--duo" style={`${sheetStyle(s)}; --cb: var(--${b.palette}-${b.accent})`} data-count={s.products.length} data-pstage-sheet data-duo aria-labelledby={`pstage-${sh.group}-name`}>
+        <div class="pstage__duo-pin">
+          <div class="pstage__card">
+            <span class="pstage__bgb" style={palette(b)} aria-hidden="true"></span>
+            <header class="pstage__head pstage__head--duo">
+              <h3 id={`pstage-${sh.group}-name`} class="pstage__name" data-duo-title>{s.name}</h3>
+            </header>
+            <div class="pstage__faces" data-duo-track>
+              {sh.faces.map((f, fi) => (
+                <section class="pstage__face" id={`portafolio-${f.id}`} style={fi ? palette(f) : undefined} data-count={f.products.length} data-face={fi} aria-label={`${f.name}: ${f.sub}`}>
+                  <header class="pstage__face-head">
+                    <p class="pstage__name pstage__name--face" aria-hidden="true">{f.name}</p>
+                    <p class="pstage__sub">{f.sub}</p>
+                  </header>
+                  <PortfolioFace s={f} />
+                </section>
+              ))}
+            </div>
+          </div>
+        </div>
+      </article>
+    );
+  })}
   <div class="pstage__tail" aria-hidden="true"></div>
 </section>
 

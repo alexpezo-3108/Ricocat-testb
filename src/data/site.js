@@ -11,7 +11,7 @@ export const APPLE_TOUCH_ICON = '/apple-touch-icon.png'; // 180×180, a sangre (
 export const SHOW_LIFE_STAGES = false;
 
 export const adoptLink = { label: 'Adopta un gatito', href: '#adopta' };
-export const buyLink = { label: 'Dónde comprar', href: '#productos' }; // "Elige tu Ricocat" (#tienda) ya no está
+export const buyLink = { label: 'Ver productos', href: '#productos' }; // "Elige tu Ricocat" (#tienda) ya no está
 
 // 12 · Adopta un gatito: links del aliado de adopciones (pendientes del cliente, por ahora "#").
 export const adoptPartner = { adoptUrl: '#', partnerUrl: '#' };

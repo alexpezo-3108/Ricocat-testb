@@ -10,6 +10,9 @@ const LOAD_TIMEOUT = 10000; // ms sin evento load → fallback
 // Ícono servido desde public/: en el build es /icons/…; en la vista previa (sin bundler) public/icons/…
 const IG_ICON = import.meta.env ? `${import.meta.env.BASE_URL}icons/red-instagram.svg` : 'public/icons/red-instagram.svg';
 
+// Ícono de Instagram en línea blanca, sin fondo (para el hover de las fotos)
+const IG_GLYPH = '<svg class="food__ig-glyph" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>';
+
 export function initInstagramCards() {
   const cards = [...document.querySelectorAll('.food__card')];
   if (!cards.length) return;
@@ -54,7 +57,7 @@ export function initInstagramCards() {
     link.className = 'food__ig-link';
     link.href = post.url; link.target = '_blank'; link.rel = 'noopener';
     link.innerHTML = `<span class="food__ig-tag"><img src="${IG_ICON}" alt="" width="16" height="16">@ricocat</span>`
-      + `<span class="food__ig-hover" aria-hidden="true"><img src="${IG_ICON}" alt="" width="32" height="32"><span>Ver en Instagram</span></span>`;
+      + `<span class="food__ig-hover" aria-hidden="true">${IG_GLYPH}<span>Ver en Instagram</span></span>`;
     link.setAttribute('aria-label', `${post.title}: ver en Instagram (se abre en una pestaña nueva)`);
     card.append(link);
     // Portada (cover) por debajo del iframe: siempre hay una foto, aunque el embed no cargue
