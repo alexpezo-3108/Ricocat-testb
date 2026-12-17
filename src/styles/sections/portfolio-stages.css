@@ -241,6 +241,7 @@
   .pstage__product, .pstage__product.is-main { inline-size: calc(184 * var(--u)); gap: calc(8 * var(--u)); }
   .pstage__tag { padding: max(4px, calc(5 * var(--u))) max(10px, calc(12 * var(--u))) max(3.5px, calc(4.5 * var(--u))); font-size: max(13.5px, calc(15.5 * var(--u))); margin-block-start: calc(8 * var(--u)); }
   .pstage__pname, .pstage__product.is-main .pstage__pname { font-size: max(17.5px, calc(22 * var(--u))); }
+  .pstage__media + .pstage__pname { margin-block-start: calc(10 * var(--u)); } /* productos sin etiqueta (Adultos seco): el nombre respira bajo la bolsa */
   /* Beneficios en 2×2: cada uno ocupa la mitad exacta, ícono a la izquierda y texto alineado a la izquierda */
   .pstage__benefits {
     inline-size: 100%;
