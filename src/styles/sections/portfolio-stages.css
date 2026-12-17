@@ -33,7 +33,7 @@
   position: relative;
   block-size: 100%;
   display: flex; flex-direction: column; align-items: center;
-  padding: calc(112 * var(--u)) calc(96 * var(--u)) calc(100 * var(--u));
+  padding: calc(112 * var(--u)) calc(96 * var(--u)) calc(88 * var(--u));
   box-sizing: border-box;
   border-radius: var(--radius);
   overflow: hidden;
@@ -154,11 +154,12 @@
 
 /* Etiqueta y nombre */
 .pstage__tag {
-  padding: max(0.3rem, calc(6 * var(--u))) max(0.7rem, calc(13 * var(--u))) max(0.25rem, calc(5 * var(--u)));
+  padding: max(0.35rem, calc(7 * var(--u))) max(0.8rem, calc(15 * var(--u))) max(0.3rem, calc(6 * var(--u)));
+  margin-block-start: calc(10 * var(--u)); /* separa etiqueta y nombre del producto */
   border-radius: max(4px, calc(4 * var(--u)));
   background: var(--c); color: var(--color-white);
   font-family: var(--font-display); font-weight: 400;
-  font-size: max(0.9375rem, calc(18 * var(--u))); line-height: 1; letter-spacing: 0.03em; /* etiqueta legible también en pantallas grandes */
+  font-size: max(1.0625rem, calc(21 * var(--u))); line-height: 1; letter-spacing: 0.035em; /* etiqueta legible también en pantallas grandes */
   text-transform: uppercase; white-space: nowrap;
 }
 .pstage__pname {
@@ -224,7 +225,7 @@
   .pstage__sheet { --media-h: calc(250 * var(--ms)); --prod-k: calc(var(--ms) * 0.84); --t0: 30ms; --step: 60ms; }
   .js .pstage__face[data-face="1"] { --t0: 20ms; }
   .pstage__card {
-    padding: calc(36 * var(--u)) calc(16 * var(--u)) calc(44 * var(--u));
+    padding: calc(36 * var(--u)) calc(16 * var(--u)) calc(36 * var(--u));
     overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; /* si en una pantalla muy chica no entra: scroll dentro de la hoja */
   }
   .pstage__card::-webkit-scrollbar { display: none; }
@@ -235,10 +236,10 @@
     display: grid; grid-template-columns: repeat(2, calc(184 * var(--u)));
     justify-content: center; align-content: center;
     column-gap: calc(16 * var(--u)); row-gap: calc(20 * var(--u));
-    margin: calc(24 * var(--u)) 0 calc(24 * var(--u));
+    margin: calc(20 * var(--u)) 0 calc(20 * var(--u));
   }
   .pstage__product, .pstage__product.is-main { inline-size: calc(184 * var(--u)); gap: calc(8 * var(--u)); }
-  .pstage__tag { padding: max(3px, calc(4.2 * var(--u))) max(8px, calc(10 * var(--u))) max(2.5px, calc(3.5 * var(--u))); font-size: max(11.5px, calc(13 * var(--u))); }
+  .pstage__tag { padding: max(4px, calc(5 * var(--u))) max(10px, calc(12 * var(--u))) max(3.5px, calc(4.5 * var(--u))); font-size: max(13.5px, calc(15.5 * var(--u))); margin-block-start: calc(8 * var(--u)); }
   .pstage__pname, .pstage__product.is-main .pstage__pname { font-size: max(17.5px, calc(22 * var(--u))); }
   /* Beneficios en 2×2: cada uno ocupa la mitad exacta, ícono a la izquierda y texto alineado a la izquierda */
   .pstage__benefits {
@@ -330,7 +331,7 @@
   will-change: translate, scale;
   transform-origin: 50% 55%;
   display: flex; flex-direction: column; align-items: center;
-  padding: 0 calc(96 * var(--u)) calc(100 * var(--u)); box-sizing: border-box;
+  padding: 0 calc(96 * var(--u)) calc(88 * var(--u)); box-sizing: border-box;
   color: var(--c);
 }
 .pstage__name--face { display: none; }
@@ -344,7 +345,7 @@
   /* Mobile: igual que desktop, el título "Adultos" queda fijo y debajo se desliza el contenido (seco → húmedo) */
   .pstage__sheet--duo .pstage__card { overflow: clip; }
   .pstage__head--duo { padding-block-start: calc(36 * var(--u)); }
-  .pstage__face { padding: 0 calc(16 * var(--u)) calc(44 * var(--u)); }
+  .pstage__face { padding: 0 calc(16 * var(--u)) calc(36 * var(--u)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .js .pstage__face[data-face="1"]:not(.is-in) :is(.pstage__fig, .pstage__contact, .pstage__halo, .pstage__bicon, .pstage__ing) { scale: 1; }
