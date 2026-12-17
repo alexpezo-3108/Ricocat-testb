@@ -1,0 +1,12 @@
+/* Cursor propio (ver src/scripts/liquid-cursor.js): círculo plano azul oscuro; blanco sobre fondos oscuros. */
+.site-cursor { color: var(--color-navy-900, #00326E); z-index: 2000; transition: color 0.2s ease; }
+.site-cursor.-inverse { color: #fff; }
+.site-cursor::before {
+  transform: scale(0.34);                    /* ≈ 16 px */
+  background: currentColor;
+  transition: transform 0.2s ease;
+}
+.site-cursor.-pointer::before { transform: scale(0.6); }   /* sobre links y botones: un poco más grande */
+.site-cursor.-active::before { transform: scale(0.5); }
+.site-cursor.-hidden::before { transform: scale(0); }
+/* El puntero del sistema se mantiene visible: el punto lo acompaña. */

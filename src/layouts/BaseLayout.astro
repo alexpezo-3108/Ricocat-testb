@@ -1,0 +1,72 @@
+---
+import '@fontsource/barlow/latin-400.css';
+import '@fontsource/barlow/latin-500.css';
+import '@fontsource/barlow/latin-600.css';
+import '@fontsource/barlow/latin-700.css';
+import '@fontsource/barlow-condensed/latin-600.css';
+import '@fontsource/barlow-condensed/latin-700.css';
+import '../styles/tokens.css';
+import '../styles/fonts.css';
+import '../styles/base.css';
+import '../styles/motion.css';
+import '../styles/components/button.css';
+import '../styles/components/social.css';
+import '../styles/sections/hero-b-embed.css'; // CTA dorado con sello (html.cta-seal)
+import '../styles/typography.css'; // roles de texto (al final)
+import { IS_PREVIEW, SITE_URL, SHARE_IMAGE, FAVICON, APPLE_TOUCH_ICON } from '../data/site.js';
+
+interface Props {
+  title: string;
+  description: string;
+  htmlClass?: string;
+}
+
+const { title, description, htmlClass } = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE_URL).href;
+const shareImage = new URL(SHARE_IMAGE, SITE_URL).href;
+---
+<!doctype html>
+<html lang="es-PE" class={htmlClass}>
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add('js','cta-seal');</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#00C8DC" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={FAVICON} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={APPLE_TOUCH_ICON} />
+    <meta name="theme-color" content="#00C8DC" />
+    {IS_PREVIEW && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:site_name" content="Ricocat" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareImage} />
+      <link rel="preload" href="/fonts/a2-beckett-regular.otf" as="font" type="font/otf" crossorigin />
+      <script is:inline src="/preloader-v2.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <slot />
+    <script>
+      import { initSmoothScroll } from '../scripts/smooth-scroll.js';
+      initSmoothScroll();
+      import { initFooterFit } from '../scripts/footer-fit.js';
+      initFooterFit();
+      import { initStageArrows } from '../scripts/stage-arrows.js';
+      initStageArrows();
+      import { initLiquidCursor } from '../scripts/liquid-cursor.js';
+      initLiquidCursor();
+    </script>
+  </body>
+</html>
