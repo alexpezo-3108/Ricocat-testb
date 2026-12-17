@@ -28,7 +28,6 @@ function setup(sec) {
   if (food) { foodWash = document.createElement('span'); foodWash.className = 'food__wash'; foodWash.setAttribute('aria-hidden', 'true'); food.append(foodWash); }
   // Hoja de dos caras (Adultos). Desktop: con la 2.ª pantalla de scroll el contenido se desliza en horizontal.
   // Mobile: seco arriba / húmedo abajo con scroll normal (la entrada del húmedo la dispara un observer).
-  const desk = matchMedia('(min-width: 48em)');
   const duos = sheets.filter((el) => el.hasAttribute('data-duo')).map((el) => ({
     el, faces: [...el.querySelectorAll('.pstage__face')], title: el.querySelector('[data-duo-title]'),
     bgb: el.querySelector('.pstage__bgb'), faceB: el.querySelector('.pstage__face[data-face="1"]'), last: -1,
@@ -42,10 +41,6 @@ function setup(sec) {
   const easeIn = (t) => t * t * t;                  // arranca lento y acelera al salir
   const easeOut = (t) => 1 - Math.pow(1 - t, 3);    // entra rápido y frena al llegar
   const runDuo = (d) => {
-    if (!desk.matches) {
-      if (d.last !== -1) { d.last = -1; d.faces.forEach((f) => { f.style.translate = ''; f.style.scale = ''; }); d.items.flat().forEach((it) => { it.node.style.scale = ''; }); d.title.style.removeProperty('--p'); d.bgb.style.opacity = ''; }
-      return;
-    }
     const p = Math.round(clamp01(-d.el.getBoundingClientRect().top / innerHeight) * 1000) / 1000;
     if (p === d.last) return;
     d.last = p;
@@ -71,12 +66,6 @@ function setup(sec) {
     d.bgb.style.opacity = c.toFixed(3);
     if (p > 0.4) d.faceB.classList.add('is-in');
   };
-  duos.forEach((d) => {
-    const fio = new IntersectionObserver(([e]) => {
-      if (!desk.matches && e.isIntersecting) { d.faceB.classList.add('is-in'); fio.disconnect(); }
-    }, { threshold: 0.45 });
-    fio.observe(d.faceB);
-  });
   let visible = false, raf = 0;
   const run = () => {
     raf = 0;
@@ -124,8 +113,8 @@ function setup(sec) {
     if (touching || !visible || !window.__lenis || window.__pstageNoSnap || document.documentElement.classList.contains('is-locked')) return;
     const y = scrollY, vh = innerHeight;
     let best = null;
-    // Adultos en desktop: a medio deslizamiento siempre se pega a la cara más cercana (seco o húmedo)
-    if (desk.matches) {
+    // Adultos: a medio deslizamiento siempre se pega a la cara más cercana (seco o húmedo)
+    {
       for (const d of duos) {
         const start = d.el.getBoundingClientRect().top + y;
         if (y > start + 2 && y < start + vh - 2) best = (y - start) < vh / 2 ? start : start + vh;

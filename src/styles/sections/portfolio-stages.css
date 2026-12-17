@@ -198,13 +198,13 @@
 .pstage__sheet { --t0: 110ms; --step: 80ms; --pop: 520ms; } /* --pop: duración de cada crecimiento en esta sección */
 .js .pstage__name, .js .pstage__sub { transition: scale 600ms var(--motion-ease-pop); transform-origin: 50% 85%; }
 .js .pstage__sub { transition-delay: 70ms; }
-.js .pstage__fig { transition: scale var(--pop) var(--motion-ease-pop); transition-delay: calc(var(--t0) + var(--i, 0) * var(--step)); }
+.js :is(.pstage__fig, .pstage__contact, .pstage__halo) { transition: scale var(--pop) var(--motion-ease-pop); transition-delay: calc(var(--t0) + var(--i, 0) * var(--step)); }
 .js .pstage__ing { transition: scale var(--pop) var(--motion-ease-pop); transition-delay: calc(var(--t0) + var(--i, 0) * var(--step) + 210ms); }
 .js .pstage__ing--top { transition-delay: calc(var(--t0) + var(--i, 0) * var(--step) + 260ms); }
 .js .pstage__benefit { --bd: calc(var(--t0) + var(--n, 4) * var(--step) + 170ms + var(--b, 0) * 70ms); }
 .js .pstage__bicon { transition: scale var(--pop) var(--motion-ease-pop) var(--bd); }
 .js .pstage__btext { clip-path: inset(-10% -10% -10% -10%); transition: clip-path 450ms cubic-bezier(.22, 1, .36, 1) calc(var(--bd) + 90ms); }
-.js .pstage__sheet:not(.is-in) :is(.pstage__name, .pstage__sub, .pstage__fig, .pstage__bicon, .pstage__ing) { scale: 0; }
+.js .pstage__sheet:not(.is-in) :is(.pstage__name, .pstage__sub, .pstage__fig, .pstage__contact, .pstage__halo, .pstage__bicon, .pstage__ing) { scale: 0; }
 .js .pstage__sheet:not(.is-in) .pstage__btext { clip-path: inset(-10% 110% -10% -10%); }
 .pstage__benefit:nth-child(2) { --b: 1; }
 .pstage__benefit:nth-child(3) { --b: 2; }
@@ -235,21 +235,24 @@
   }
   .pstage__product, .pstage__product.is-main { inline-size: calc(184 * var(--u)); gap: calc(8 * var(--u)); }
   .pstage__tag { padding: max(3px, calc(4.2 * var(--u))) max(8px, calc(10 * var(--u))) max(2.5px, calc(3.5 * var(--u))); font-size: max(11.5px, calc(13 * var(--u))); }
-  .pstage__pname, .pstage__product.is-main .pstage__pname { font-size: max(13.5px, calc(16.5 * var(--u))); }
+  .pstage__pname, .pstage__product.is-main .pstage__pname { font-size: max(15.5px, calc(19.5 * var(--u))); }
+  /* Beneficios en 2×2: cada uno ocupa la mitad exacta, ícono a la izquierda y texto alineado a la izquierda */
   .pstage__benefits {
     inline-size: 100%;
-    column-gap: calc(4 * var(--u));
-    padding-block-start: calc(20 * var(--u));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: calc(14 * var(--u)); row-gap: calc(14 * var(--u));
+    padding: calc(18 * var(--u)) calc(6 * var(--u)) 0;
   }
-  .pstage__benefit { flex-direction: column; justify-content: flex-start; gap: calc(8 * var(--u)); text-align: center; }
-  .pstage__bicon { inline-size: max(32px, calc(40 * var(--u))); }
+  .pstage__benefit { flex-direction: row; align-items: center; justify-content: flex-start; gap: calc(10 * var(--u)); text-align: start; }
+  .pstage__bicon { inline-size: max(34px, calc(42 * var(--u))); }
   .pstage__bicon .icon { inline-size: 45%; block-size: 45%; }
-  .pstage__btext strong { font-size: max(12.5px, calc(13.5 * var(--u))); }
-  .pstage__btext span { font-size: max(11.5px, calc(12.5 * var(--u))); }
+  .pstage__btext { min-inline-size: 0; }
+  .pstage__btext strong { display: block; font-size: max(14px, calc(15.5 * var(--u))); }
+  .pstage__btext span { display: block; font-size: max(12.5px, calc(13.5 * var(--u))); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js .pstage__sheet:not(.is-in) :is(.pstage__name, .pstage__sub, .pstage__fig, .pstage__bicon, .pstage__ing) { scale: 1; }
+  .js .pstage__sheet:not(.is-in) :is(.pstage__name, .pstage__sub, .pstage__fig, .pstage__contact, .pstage__halo, .pstage__bicon, .pstage__ing) { scale: 1; }
   .js .pstage__sheet:not(.is-in) .pstage__btext { clip-path: none; }
   .pstage__name, .pstage__sub, .pstage__fig, .pstage__bicon, .pstage__btext, .pstage__ing, .pstage__img, .pstage__card::before { transition: none !important; animation: none !important; }
   .js .pstage__sheet:not(.is-in) .pstage__card::before { scale: 1; opacity: 1; }
@@ -328,32 +331,17 @@
 .pstage__name--face { display: none; }
 .pstage__face-head { text-align: center; }
 /* entrada de la cara húmeda: cuando se desliza hasta el centro (desktop) o al llegar a ella (mobile) */
-.js .pstage__face[data-face="1"]:not(.is-in) :is(.pstage__fig, .pstage__bicon, .pstage__ing) { scale: 0; }
+.js .pstage__face[data-face="1"]:not(.is-in) :is(.pstage__fig, .pstage__contact, .pstage__halo, .pstage__bicon, .pstage__ing) { scale: 0; }
 .js .pstage__face[data-face="1"]:not(.is-in) .pstage__btext { clip-path: inset(-10% 110% -10% -10%); }
 .js .pstage__face[data-face="1"] { --t0: 60ms; }
 
 @media (max-width: 47.99em) {
-  .pstage__duo-pin { position: relative; block-size: 100%; }
-  .pstage__sheet--duo .pstage__card { overflow: clip; padding: 0; }
-  .pstage__head--duo, .pstage__bgb { display: none; }
-  .pstage__faces { display: block; inline-size: 100%; block-size: 100%; }
-  .pstage__face {
-    position: relative; inset: auto; translate: none !important; scale: none !important;
-  }
-  .pstage__face :is(.pstage__product, .pstage__benefit) { scale: none !important; will-change: auto; }
-  .pstage__face {
-    inline-size: 100%; block-size: 50%;
-    padding: calc(36 * var(--u)) calc(16 * var(--u)) calc(28 * var(--u));
-  }
-  .pstage__name--face { display: block; }
-  /* el húmedo continúa la misma tarjeta: su fondo guinda nace suave desde el azul de arriba */
-  .pstage__face[data-face="1"] {
-    background:
-      radial-gradient(ellipse 110% 60% at 50% 108%, color-mix(in srgb, var(--c200) 90%, var(--sh)) 0%, color-mix(in srgb, var(--c200) 50%, var(--c50)) 40%, transparent 78%),
-      linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--c50) 70%, #fff) 14%, color-mix(in srgb, var(--c50) 85%, #fff) 50%, color-mix(in srgb, var(--c200) 25%, var(--c50)) 100%);
-  }
+  /* Mobile: igual que desktop, el título "Adultos" queda fijo y debajo se desliza el contenido (seco → húmedo) */
+  .pstage__sheet--duo .pstage__card { overflow: clip; }
+  .pstage__head--duo { padding-block-start: calc(36 * var(--u)); }
+  .pstage__face { padding: 0 calc(16 * var(--u)) calc(28 * var(--u)); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .js .pstage__face[data-face="1"]:not(.is-in) :is(.pstage__fig, .pstage__bicon, .pstage__ing) { scale: 1; }
+  .js .pstage__face[data-face="1"]:not(.is-in) :is(.pstage__fig, .pstage__contact, .pstage__halo, .pstage__bicon, .pstage__ing) { scale: 1; }
   .js .pstage__face[data-face="1"]:not(.is-in) .pstage__btext { clip-path: none; }
 }
