@@ -41,6 +41,7 @@ const isDarkAt = (x, y) => {
 export function initLiquidCursor() {
   if (!CURSOR.enabled || window.__siteCursor) return;
   if (!matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!matchMedia('(min-width: 48em)').matches || matchMedia('(any-pointer: coarse)').matches) return; // nunca en mobile ni en pantallas táctiles
   MouseFollower.registerGSAP(gsap);
   const cursor = new MouseFollower({
     className: 'mf-cursor site-cursor',

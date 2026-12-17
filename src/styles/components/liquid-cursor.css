@@ -10,3 +10,6 @@
 .site-cursor.-active::before { transform: scale(0.5); }
 .site-cursor.-hidden::before { transform: scale(0); }
 /* El puntero del sistema se mantiene visible: el punto lo acompaña. */
+
+/* Por si la ventana se achica a tamaño mobile después de cargar: el punto se oculta */
+@media (max-width: 47.99em), (hover: none), (pointer: coarse) { .site-cursor { display: none !important; } }
