@@ -171,3 +171,9 @@
 @media (max-width: 47.99em) {
   .adopt.adopt .adopt__hand { inline-size: 66%; inset-block-start: -7% !important; inset-inline-end: -7% !important; }
 }
+
+/* Mismo tamaño que el título de "La comida para gatos N°1" (complete-food.css: --food-title-fs) */
+.adopt .adopt__title { font-size: min(calc(clamp(3.25rem, 2.1rem + 3.9vw, 6rem) * 0.94), calc((100vw - 2.25rem) / 7.3)); }
+@media (max-width: 47.99em) {
+  .adopt .adopt__title { font-size: min(calc(min(3.25rem, 11.5vw) * 0.94), calc((100vw - 2.25rem) / 7.3)); }
+}
