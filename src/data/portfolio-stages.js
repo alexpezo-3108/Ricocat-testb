@@ -24,7 +24,8 @@ const ING = { trocitos: { top: '/productos/p8-b.webp' }, pate: { top: '/producto
 export const PORTFOLIO_STAGES = [
   {
     id: 'gatitos', name: 'Gatitos', sub: 'Alimento seco y húmedo',
-    palette: 'rosa', accent: 600, ms: 0.683,
+    age: 'De 1 a 12 meses', // rango de edad (se muestra bajo el subtítulo; las demás etapas pueden llevar el suyo)
+    palette: 'rosa', accent: 600, ms: 0.62, // mobile: un pelo más chico para dar lugar al rango de edad
     products: [
       { main: true, name: 'Carne, pescado y leche', tag: 'Seco', pack: 'bag', img: '/portafolio/g-bolsa.webp', h: 290, ing: bagIng(1), buy: { id: 'p1' } },
       { name: 'Trocitos en salsa', tag: 'Húmedo · Lata', pack: 'can', img: '/portafolio/g-trocitos-lata.webp', h: 120, ing: ING.trocitos, buy: { id: 'p8', variant: 'carne-gatitos', option: 'lata' } },
@@ -40,6 +41,7 @@ export const PORTFOLIO_STAGES = [
   },
   {
     id: 'adultos-seco', group: 'adultos', name: 'Adultos', sub: 'Alimento seco',
+    age: 'De 1 año a más', // catálogo Ricocat
     palette: 'azul', accent: 600, ms: 0.683, even: true,
     products: [
       { name: 'Atún, sardina y trucha', tag: null, pack: 'bag', img: '/portafolio/a-atun.webp', h: 290, ing: bagIng(2), buy: { id: 'p2' } },
@@ -56,6 +58,7 @@ export const PORTFOLIO_STAGES = [
   },
   {
     id: 'adultos-humedo', group: 'adultos', name: 'Adultos', sub: 'Alimento húmedo',
+    age: 'De 1 año a más', // catálogo Ricocat
     palette: 'guinda', accent: 400, ms: 0.683,
     products: [
       { main: true, name: 'Paté', tag: 'Lata', pack: 'can', img: '/portafolio/h-pate.webp', h: 220, ing: ING.pate, buy: { id: 'p7', variant: 'higado-pollo', option: 'lata' } },
@@ -72,6 +75,7 @@ export const PORTFOLIO_STAGES = [
   },
   {
     id: 'esterilizados', name: 'Esterilizados', sub: 'Alimento seco y húmedo',
+    age: 'De 1 año a más', // catálogo Ricocat
     palette: 'marron', accent: 600, ms: 0.78,
     products: [
       { main: true, name: 'Receta única', tag: 'Seco', pack: 'bag', img: '/portafolio/e-bolsa.webp', h: 290, ing: bagIng(6), buy: { id: 'p6' } },

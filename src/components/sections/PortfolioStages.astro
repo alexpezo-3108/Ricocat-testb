@@ -1,6 +1,8 @@
 ---
 import PortfolioFace from './PortfolioFace.astro';
 import { PORTFOLIO_STAGES, BUY_ENABLED } from '../../data/portfolio-stages.js';
+import beam1 from '../../assets/svg/haz-de-luz-1.svg?url';
+import beam2 from '../../assets/svg/haz-de-luz-2.svg?url';
 import '../../styles/sections/portfolio-stages.css';
 
 /** Portafolio por etapa de vida: hojas que pasan una sobre otra (sticky). Datos en src/data/portfolio-stages.js.
@@ -27,9 +29,11 @@ for (const s of PORTFOLIO_STAGES) {
     if (sh.faces.length === 1) return (
       <article id={`portafolio-${s.id}`} class:list={['pstage__sheet', { 'pstage__sheet--even': s.even }]} style={sheetStyle(s)} data-count={s.products.length} data-pstage-sheet aria-labelledby={`pstage-${s.id}-name`}>
         <div class="pstage__card">
+          <div class="pstage__beams" aria-hidden="true"><img class="pstage__beam pstage__beam--1" src={beam1} width="170" height="709" alt="" loading="lazy" /><img class="pstage__beam pstage__beam--2" src={beam2} width="125" height="716" alt="" loading="lazy" /></div>
           <header class="pstage__head">
             <h3 id={`pstage-${s.id}-name`} class="pstage__name">{s.name}</h3>
             <p class="pstage__sub">{s.sub}</p>
+            {s.age && <p class="pstage__age">{s.age}</p>}
           </header>
           <PortfolioFace s={s} eager={si === 0} />
         </div>
@@ -42,6 +46,7 @@ for (const s of PORTFOLIO_STAGES) {
         <div class="pstage__duo-pin">
           <div class="pstage__card">
             <span class="pstage__bgb" style={palette(b)} aria-hidden="true"></span>
+            <div class="pstage__beams" aria-hidden="true"><img class="pstage__beam pstage__beam--1" src={beam1} width="170" height="709" alt="" loading="lazy" /><img class="pstage__beam pstage__beam--2" src={beam2} width="125" height="716" alt="" loading="lazy" /></div>
             <header class="pstage__head pstage__head--duo">
               <h3 id={`pstage-${sh.group}-name`} class="pstage__name" data-duo-title>{s.name}</h3>
             </header>
@@ -51,6 +56,7 @@ for (const s of PORTFOLIO_STAGES) {
                   <header class="pstage__face-head">
                     <p class="pstage__name pstage__name--face" aria-hidden="true">{f.name}</p>
                     <p class="pstage__sub">{f.sub}</p>
+                    {f.age && <p class="pstage__age">{f.age}</p>}
                   </header>
                   <PortfolioFace s={f} />
                 </section>

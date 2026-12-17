@@ -352,3 +352,43 @@
   .js .pstage__face[data-face="1"]:not(.is-in) :is(.pstage__fig, .pstage__contact, .pstage__halo, .pstage__bicon, .pstage__ing) { scale: 1; }
   .js .pstage__face[data-face="1"]:not(.is-in) .pstage__btext { clip-path: none; }
 }
+
+/* Haces de luz arriba a la derecha (como en la referencia y en "Etapas de vida"): se mueven lento y apenas.
+   La esquina lleva un velo suave del color de la hoja para que la luz blanca se lea sobre el fondo claro. */
+.pstage__beams {
+  position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; border-radius: inherit;
+  background: radial-gradient(ellipse 48% 62% at 92% 8%, color-mix(in srgb, var(--c200) 55%, transparent), transparent 72%);
+}
+.pstage__sheet--duo .pstage__beams { transition: none; }
+.pstage__beam {
+  position: absolute; inset-block-start: -22%;
+  block-size: 118%; inline-size: auto; max-inline-size: none;
+  transform-origin: 50% 0;
+  filter: blur(3px);
+  opacity: 1;
+  animation: pstage-beam 9s ease-in-out infinite alternate;
+}
+.pstage__beam--1 { inset-inline-start: 74%; --r: 36deg; rotate: var(--r); }
+.pstage__beam--2 { inset-inline-start: 93%; --r: 40deg; rotate: var(--r); animation-duration: 11s; animation-delay: -4s; }
+@keyframes pstage-beam {
+  from { rotate: calc(var(--r) - 2deg); translate: -2% 0; opacity: 0.665; }
+  to { rotate: calc(var(--r) + 2deg); translate: 2% 0; opacity: 0.95; }
+}
+@media (max-width: 47.99em) {
+  .pstage__beams { background: radial-gradient(ellipse 60% 40% at 92% 6%, color-mix(in srgb, var(--c200) 55%, transparent), transparent 72%); }
+  .pstage__beam { block-size: 70%; inset-block-start: -10%; }
+  .pstage__beam--1 { inset-inline-start: 64%; }
+  .pstage__beam--2 { inset-inline-start: 90%; }
+}
+@media (prefers-reduced-motion: reduce) { .pstage__beam { animation: none; } }
+
+/* Rango de edad bajo el subtítulo (p. ej. Gatitos: de 1 a 12 meses) */
+.pstage__age {
+  margin: calc(8 * var(--u)) 0 0;
+  font-family: var(--font-body); font-weight: 500;
+  font-size: max(0.9375rem, calc(18.5 * var(--u))); line-height: 1.2;
+  color: color-mix(in srgb, var(--c) 78%, transparent);
+}
+.js .pstage__sheet:not(.is-in) .pstage__age { scale: 0; }
+.js .pstage__age { transition: scale 600ms var(--motion-ease-pop) 120ms; transform-origin: 50% 85%; }
+@media (max-width: 47.99em) { .pstage__age { margin-block-start: calc(4 * var(--u)); font-size: max(13.5px, calc(15 * var(--u))); } }
