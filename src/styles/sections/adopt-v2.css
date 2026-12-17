@@ -70,7 +70,7 @@
 .adopt[data-adopt-anim].is-in .adopt__frame { scale: 1; transition: scale 0.9s var(--motion-ease-pop); }
 .adopt[data-adopt-anim].is-in .adopt__room--empty { opacity: 0; transition: opacity 1.1s ease .15s; }
 .adopt[data-adopt-anim].is-in .adopt__hand { translate: 0 0; transition: translate 1.1s var(--adopt-ease) .3s; }
-.adopt[data-adopt-anim].is-in .adopt__cat { translate: 0 0; scale: 1; transition: translate 0.9s var(--motion-ease-pop) .5s, scale 0.9s var(--motion-ease-pop) .5s; }
+.adopt[data-adopt-anim].is-in .adopt__cat { translate: 0 0; scale: 1; transition: translate 0.8s var(--motion-ease-pop) .08s, scale 0.8s var(--motion-ease-pop) .08s; } /* el gatito salta casi de inmediato */
 .adopt[data-adopt-anim].is-in :is(.adopt__eyebrow, .adopt__line, .adopt__cta) { scale: 1; transition: scale .6s var(--motion-ease-pop) var(--d, 0s), transform .35s var(--motion-ease-pop); }
 .adopt[data-adopt-anim].is-in .adopt__hearts { scale: 1; transition: scale .6s var(--motion-ease-pop) .55s; }
 .adopt[data-adopt-anim].is-in .adopt__text { clip-path: inset(-10% -10% -10% -10%); transition: clip-path .7s cubic-bezier(.22, 1, .36, 1) .5s; }
@@ -166,3 +166,8 @@
 }
 
 /* Adopta: la sala vacía baja su opacidad y aparece la sala con el gatito (excepción a "sin fundidos", pedido así) */
+
+/* Mobile: la mano se aleja un poco del gatito (más chica, anclada a la esquina superior derecha); el gatito no se mueve */
+@media (max-width: 47.99em) {
+  .adopt.adopt .adopt__hand { inline-size: 66%; inset-block-start: -7% !important; inset-inline-end: -7% !important; }
+}

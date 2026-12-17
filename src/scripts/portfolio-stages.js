@@ -64,7 +64,7 @@ function setup(sec) {
     const c = easeOut(clamp01((p - 0.2) / 0.6)); // color del título y fondo
     d.title.style.setProperty('--p', c.toFixed(3));
     d.bgb.style.opacity = c.toFixed(3);
-    if (p > 0.4) d.faceB.classList.add('is-in');
+    if (p >= 0.5) d.faceB.classList.add('is-in'); // solo cuando ya se compromete al húmedo (pasada la mitad, el snap lo lleva ahí)
   };
   let visible = false, raf = 0;
   const run = () => {

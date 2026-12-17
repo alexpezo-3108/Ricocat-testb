@@ -8,7 +8,7 @@ export function initAdopt() {
       const io = new IntersectionObserver((es) => {
         if (!es.some((e) => e.isIntersecting)) return;
         io.disconnect(); requestAnimationFrame(() => section.classList.add('is-in'));
-      }, { threshold: 0.5 }); // arranca con Adopta ya a media subida sobre el plato
+      }, { threshold: 0.3 }); // arranca antes, apenas Adopta asoma sobre el plato
       io.observe(section);
     }
     if (reduced) return;
