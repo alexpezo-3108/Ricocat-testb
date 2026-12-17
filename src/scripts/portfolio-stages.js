@@ -13,7 +13,7 @@ function setup(sec) {
   // Entrada: cuando la hoja ya casi llegó (60% en pantalla), productos y luego beneficios (una sola vez)
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => { if (e.isIntersecting) { e.target.closest('[data-pstage-sheet]').classList.add('is-in'); io.unobserve(e.target); } });
-  }, { threshold: 0.6 });
+  }, { threshold: matchMedia('(min-width: 48em)').matches ? 0.6 : 0.3 }); // en mobile la entrada arranca antes
   // la hoja de Adultos mide 2 pantallas: se observa su cara seca (una pantalla), como las demás hojas
   sheets.forEach((s) => io.observe(s.querySelector('.pstage__face[data-face="0"]') || s));
 
